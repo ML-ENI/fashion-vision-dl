@@ -1,0 +1,18 @@
+{
+  "phase": "h1",
+  "dataset_run": "20261127T174324-743e24ed",
+  "train_images": 33596,
+  "validation_images": 7506,
+  "pilot_epoch_seconds": 136.97604839999985,
+  "pilot_epoch_seconds_by_variant": {
+    "cnn": 136.97604839999985
+  },
+  "peak_process_rss_bytes": 3101839360,
+  "fits": 3,
+  "conservative_upper_seconds": 5136.6018149999945,
+  "budget_seconds": 6600,
+  "fits_budget": true,
+  "sampling_applied": false,
+  "decision": "keep_all_eligible_images",
+  "note": "Pilot weights discarded; no pilot metric used. Includes train and validation evaluation; preprocessing separate."
+}

@@ -1,6 +1,8 @@
+> **Selección de 23 clases ejecutada.** La publicación `20261127T174324-743e24ed` conserva 48.344 fotos: train 33.596, validation 7.506 y test 7.242. Costumes y Tailored Waistcoat están excluidas. 02–06 tienen resultados guardados; la revisión de archivos está en `docs/notebooks-02-06-verification.json`. No se ha repetido CLIP ni entrenamiento durante la revisión.
+
 # Fashion Vision DL
 
-> **02 ejecutado y validado.** La publicación `20261125T152902-c912cdcc` conserva 48.376 fotos y 25 clases (train 33.618, validation 7.515, test 7.243), sin Baby/Children. El filtro exploratorio de bordes añadió 999 exclusiones; las revisiones humanas tienen prioridad. 03 y 04 están ejecutados y validados con esta selección.
+> **Histórico de 25 clases.** La publicación `20261125T152902-c912cdcc` conserva 48.376 fotos y 25 clases (train 33.618, validation 7.515, test 7.243), sin Baby/Children. El filtro exploratorio de bordes añadió 999 exclusiones; las revisiones humanas tienen prioridad. 03 y 04 están ejecutados y validados con esta selección.
 
 Clasificación visual de prendas H&M para los informes de PRDL y MLLB. La prioridad
 es explicar los fundamentos y comparar experimentos sencillos en local.

@@ -6,41 +6,60 @@
     "reason": "Ejecución de la estudiante guardada; inspección de salidas sin reejecutar el cuaderno."
   },
   "02_data_preparation.ipynb": {
-    "status": "executed_saved_without_errors",
-    "updated_date": "2026-11-25",
+    "status": "student_saved_outputs_verified",
+    "updated_date": "2026-11-28",
+    "dataset_run": "20261127T174324-743e24ed",
     "code_cells": 14,
-    "dataset_run": "20261125T152902-c912cdcc",
-    "images": 48376,
-    "classes": 25,
-    "reason": "Ejecución de la estudiante revisada: configuración, revisiones, código del filtro y hashes coinciden. Cero infantiles; medidas numéricas válidas; excepciones solo por keep humano."
+    "errors": 0,
+    "cells_with_count": 14,
+    "initial_cell_saved_outputs_without_count": false,
+    "reason": "Salidas guardadas sin errores; fases y hashes de artefactos/pesos verificados sin reentrenar."
   },
   "03_eda_images.ipynb": {
-    "status": "executed_saved_without_errors",
-    "updated_date": "2026-11-25",
+    "status": "student_saved_outputs_verified",
+    "updated_date": "2026-11-28",
+    "dataset_run": "20261127T174324-743e24ed",
     "code_cells": 7,
-    "dataset_run": "20261125T152902-c912cdcc",
-    "train_images": 33618,
-    "validation_images": 7515,
-    "reason": "Ejecución guardada de la estudiante; hash del manifiesto, IDs, etiquetas y métricas de las predicciones comprobados sin reejecutar el notebook."
+    "errors": 0,
+    "cells_with_count": 7,
+    "initial_cell_saved_outputs_without_count": false,
+    "reason": "Salidas guardadas sin errores; fases y hashes de artefactos/pesos verificados sin reentrenar."
   },
   "04_dense_mlp.ipynb": {
-    "status": "executed_saved_without_errors",
-    "updated_date": "2026-11-25",
+    "status": "student_saved_outputs_verified",
+    "updated_date": "2026-11-28",
+    "dataset_run": "20261127T174324-743e24ed",
     "code_cells": 18,
-    "dataset_run": "20261125T152902-c912cdcc",
-    "experiment_id": "143ad91452347fef",
-    "fits": 6,
-    "test_predictions": 0,
-    "post_execution_change": "Bandera ENTRENAR_SI_FALTA devuelta a False; salidas reales conservadas."
+    "errors": 0,
+    "cells_with_count": 18,
+    "initial_cell_saved_outputs_without_count": false,
+    "reason": "Salidas guardadas sin errores; fases y hashes de artefactos/pesos verificados sin reentrenar."
   },
   "05_cnn.ipynb": {
-    "status": "planned"
+    "status": "student_saved_outputs_verified",
+    "updated_date": "2026-11-28",
+    "dataset_run": "20261127T174324-743e24ed",
+    "code_cells": 12,
+    "errors": 0,
+    "cells_with_count": 11,
+    "initial_cell_saved_outputs_without_count": true,
+    "reason": "Salidas guardadas sin errores; fases y hashes de artefactos/pesos verificados sin reentrenar."
   },
   "06_rnn_lstm.ipynb": {
-    "status": "planned"
+    "status": "student_saved_outputs_verified",
+    "updated_date": "2026-11-28",
+    "dataset_run": "20261127T174324-743e24ed",
+    "code_cells": 12,
+    "errors": 0,
+    "cells_with_count": 11,
+    "initial_cell_saved_outputs_without_count": true,
+    "reason": "Salidas guardadas sin errores; fases y hashes de artefactos/pesos verificados sin reentrenar."
   },
   "07_transfer_learning.ipynb": {
-    "status": "planned"
+    "status": "implemented_pending_user_execution",
+    "updated_date": "2026-11-27",
+    "reason": "DINO ResNet50 fijo + clasificador lineal a 64x64, resolución acordada con la estudiante; sin descarga, extracción ni entrenamiento ejecutados. Fine-tuning pendiente de decisión posterior.",
+    "code_cells": 9
   },
   "08_vision_transformer.ipynb": {
     "status": "planned"

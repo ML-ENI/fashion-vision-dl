@@ -1,0 +1,31 @@
+{
+  "variant": "lstm_rows",
+  "seed": 123,
+  "cell": "lstm",
+  "readout": "last",
+  "orientation": "rows",
+  "parameters": 167831,
+  "approx_flops_per_image": 20977408,
+  "epochs_run": 23,
+  "selected_epoch": 23,
+  "stopped_early": true,
+  "train_seconds": 956.9074014000071,
+  "inference_ms_per_image": 0.2494339195301641,
+  "peak_process_rss_bytes": 3209162752,
+  "checkpoint": "results/models/06_sequence/rows_0377d6ecad1d/lstm_rows_seed123.pt",
+  "checkpoint_sha256": "81d27499d77fe38021dd594d440ebb4f6c49473e30f45f91b777e8f8e454c5fe",
+  "train_loss": 0.6431369659609419,
+  "train_accuracy": 0.7848255744731516,
+  "train_macro_f1": 0.6579438082990967,
+  "validation_loss": 0.9322103993148763,
+  "validation_accuracy": 0.7094324540367706,
+  "validation_macro_f1": 0.5392868971203061,
+  "validation_group_bootstrap_ci95_accuracy": [
+    0.6937589011845481,
+    0.724732274546155
+  ],
+  "validation_group_bootstrap_ci95_macro_f1": [
+    0.5039464796945103,
+    0.5664408772548793
+  ]
+}

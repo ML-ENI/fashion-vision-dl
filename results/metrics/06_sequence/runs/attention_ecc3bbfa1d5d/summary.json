@@ -1,0 +1,299 @@
+{
+  "status": "completed",
+  "phase": "attention",
+  "experiment_id": "attention_ecc3bbfa1d5d",
+  "dataset_run": "20261127T174324-743e24ed",
+  "config": {
+    "version": "1.0.0",
+    "frozen_before_training": "2026-11-26",
+    "purpose": "06: images read as sequences; RNN, LSTM and GRU, attention readout and reading order, same photos and training budget as 04-05",
+    "architecture": {
+      "image_size": 64,
+      "steps": 64,
+      "features_per_step": 192,
+      "hidden_size": 128,
+      "layers": 1,
+      "classes": 23
+    },
+    "size_policy": "Same hidden state (128) for every cell, so cells are compared with the same memory. Parameters differ by cell and are far below the Dense of 04; Dense and CNN are reported as references, not as a parameter-matched contrast. Matching about 1 M parameters would make each epoch 5-10 times slower on CPU.",
+    "training": {
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "max_epochs": 30,
+      "patience": 5,
+      "batch_size": 32,
+      "optimizer": "Adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "class_weights": false,
+      "augmentation": false,
+      "threads": 4,
+      "device": "cpu",
+      "deterministic": true
+    },
+    "phases": {
+      "cells": {
+        "question": "Which recurrent cell reads the columns best? Simple RNN, LSTM and GRU with the last state",
+        "variants": [
+          {
+            "name": "rnn",
+            "cell": "rnn",
+            "readout": "last",
+            "orientation": "columns"
+          },
+          {
+            "name": "lstm",
+            "cell": "lstm",
+            "readout": "last",
+            "orientation": "columns"
+          },
+          {
+            "name": "gru",
+            "cell": "gru",
+            "readout": "last",
+            "orientation": "columns"
+          }
+        ],
+        "max_total_training_seconds": 25200
+      },
+      "attention": {
+        "question": "Does attention over all states help the same LSTM? Only the readout changes",
+        "variants": [
+          {
+            "name": "lstm_attention",
+            "cell": "lstm",
+            "readout": "attention",
+            "orientation": "columns"
+          }
+        ],
+        "max_total_training_seconds": 7200,
+        "requires": "cells"
+      },
+      "rows": {
+        "question": "H6: does the reading order matter? The same LSTM reading rows instead of columns",
+        "variants": [
+          {
+            "name": "lstm_rows",
+            "cell": "lstm",
+            "readout": "last",
+            "orientation": "rows"
+          }
+        ],
+        "max_total_training_seconds": 7200,
+        "requires": "cells"
+      }
+    },
+    "phase_order": "cells first; attention and rows only after cells results are saved",
+    "normalization": "same RGB64 per-channel train moments as 04 (shared cache), applied before building the sequence",
+    "checkpoint": "maximum validation macro-F1; first epoch wins ties",
+    "early_stopping": "stop after 5 successive epochs without validation loss decreasing; different from checkpoint selection",
+    "primary_analysis": "all three seeds; paired by seed; no selection of best seed or best cell for illustration",
+    "illustration": {
+      "seed": 42,
+      "variant": "lstm"
+    },
+    "bootstrap": {
+      "unit": "group_id",
+      "draws": 300,
+      "seed": 42
+    },
+    "test_policy": "do not load or evaluate test images in this notebook",
+    "cost_feasibility": {
+      "pilot_seed": 901,
+      "safety_factor": 1.25,
+      "decision": "Measure one real epoch per variant of the phase. Train only if the conservative estimate for three seeds fits the phase budget; otherwise stop for an explicit amendment. Never cap photos automatically.",
+      "amendment": "On 2026-11-26, before any recurrent training, budgets of 5 h (cells, 9 fits), 2 h (attention, 3 fits) and 2 h (rows, 3 fits) were registered after a CPU micro-benchmark of 0.4-1.2 min per training epoch."
+    },
+    "scope_limits": [
+      "one recurrent layer, unidirectional; bidirectional, stacked and CNN+RNN variants are optional extensions",
+      "8x8 patches are not run: they change the neighbourhood represented",
+      "validation is used for stopping and selection, so these are not final unbiased estimates",
+      "attention weights show where the readout looks, not why the class is predicted",
+      "evaluation describes the selected garment types after quality controls, not the whole catalogue"
+    ]
+  },
+  "identity": {
+    "phase": "attention",
+    "manifest_sha256": "063ad49bf980411be6258c1e08ed4393edea70d82b10e5611d3c7e4884b2af19",
+    "sources": {
+      "config/sequence_v1.json": "5e3907adf534f75a59e523ecfe4bb48810fce3ed3e9548cb197125c2ae185369",
+      "config/experimental_protocol_v1.json": "3bfb0dd8ac1c760543742e0a7eadd6c4321f31d720420fcdb043173bb8acff53",
+      "src/models/sequence.py": "2d2b383c875aa57b71da001649cfa9435dbaf124ab6e4b0f9899fe53fe3e4fec",
+      "src/training/sequence_experiment.py": "fe83ddfc78163450d89473e42cb81e807f3f7e3bfe133a1f9aaba7dc111d9812",
+      "src/training/phased_experiment.py": "b2a86a93d5fe3985ac2888627dd78ec64e94a910127e338a816a5429e9e63567",
+      "src/training/dense_experiment.py": "a8dd059fb11c373a4e1d9342ab7f1762e98a55355a6e108e8f81ca8fdcb5c102"
+    },
+    "versions": {
+      "torch": "2.7.1+cpu",
+      "numpy": "2.1.3",
+      "pandas": "2.2.3",
+      "Pillow": "11.0.0",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel"
+  },
+  "normalization": {
+    "mean": [
+      0.8253277294462379,
+      0.8100232810216523,
+      0.8068842628941927
+    ],
+    "std": [
+      0.26548410247755094,
+      0.2779281681851216,
+      0.27598308554985895
+    ],
+    "image_size": 64,
+    "partition": "train",
+    "pixels_per_channel": 137609216,
+    "method": "population pixel moments after RGB64 Lanczos resize"
+  },
+  "hardware": {
+    "device": "cpu",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "physical_cores": 6,
+    "threads_used": 4,
+    "ram_total_bytes": 16938582016
+  },
+  "test_images_opened": 0,
+  "test_predictions_generated": 0,
+  "cost_feasibility": {
+    "phase": "attention",
+    "dataset_run": "20261127T174324-743e24ed",
+    "train_images": 33596,
+    "validation_images": 7506,
+    "pilot_epoch_seconds": 50.33499020000454,
+    "pilot_epoch_seconds_by_variant": {
+      "lstm_attention": 50.33499020000454
+    },
+    "peak_process_rss_bytes": 4782350336,
+    "fits": 3,
+    "conservative_upper_seconds": 5662.686397500511,
+    "budget_seconds": 7200,
+    "fits_budget": true,
+    "sampling_applied": false,
+    "decision": "keep_all_eligible_images",
+    "note": "Pilot weights discarded; no pilot metric used. Includes train and validation evaluation; preprocessing separate."
+  },
+  "cost_notes": {
+    "train_seconds": "all epochs, including train and validation evaluation; excludes resize",
+    "FLOPs": "2 per multiply-add in convolutions, recurrent cells and linear layers; excludes bias, activations, pooling, normalization and softmax"
+  },
+  "runs": [
+    {
+      "variant": "lstm_attention",
+      "seed": 42,
+      "cell": "lstm",
+      "readout": "attention",
+      "orientation": "columns",
+      "parameters": 184472,
+      "approx_flops_per_image": 23090944,
+      "epochs_run": 19,
+      "selected_epoch": 18,
+      "stopped_early": true,
+      "train_seconds": 910.522255799995,
+      "inference_ms_per_image": 0.29356529442879453,
+      "peak_process_rss_bytes": 4782399488,
+      "checkpoint": "results/models/06_sequence/attention_ecc3bbfa1d5d/lstm_attention_seed42.pt",
+      "checkpoint_sha256": "f7bf86584dc6b98fc927e6f5172d422e159f7f3bb25384d3ff7ca44f2967d733",
+      "train_loss": 0.7502472601464596,
+      "train_accuracy": 0.7527086557923562,
+      "train_macro_f1": 0.6245385541941519,
+      "validation_loss": 1.0581161975542959,
+      "validation_accuracy": 0.6729283240074607,
+      "validation_macro_f1": 0.5008324397829539,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6563512555184701,
+        0.6924548059801718
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.46674981244513625,
+        0.5246262780143806
+      ]
+    },
+    {
+      "variant": "lstm_attention",
+      "seed": 123,
+      "cell": "lstm",
+      "readout": "attention",
+      "orientation": "columns",
+      "parameters": 184472,
+      "approx_flops_per_image": 23090944,
+      "epochs_run": 16,
+      "selected_epoch": 16,
+      "stopped_early": true,
+      "train_seconds": 771.7383671000134,
+      "inference_ms_per_image": 0.29729630961666037,
+      "peak_process_rss_bytes": 4770279424,
+      "checkpoint": "results/models/06_sequence/attention_ecc3bbfa1d5d/lstm_attention_seed123.pt",
+      "checkpoint_sha256": "29692d8b4d0ec102383ed180cedee53ce4dca220463aaea1d12d7fb110c6d027",
+      "train_loss": 0.7821845415589752,
+      "train_accuracy": 0.7444636266222169,
+      "train_macro_f1": 0.6089972782609123,
+      "validation_loss": 1.0691553132234812,
+      "validation_accuracy": 0.6705302424726886,
+      "validation_macro_f1": 0.491834707341435,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6507152841429881,
+        0.6877435264989759
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.4611577988703191,
+        0.5134877868017504
+      ]
+    },
+    {
+      "variant": "lstm_attention",
+      "seed": 2026,
+      "cell": "lstm",
+      "readout": "attention",
+      "orientation": "columns",
+      "parameters": 184472,
+      "approx_flops_per_image": 23090944,
+      "epochs_run": 23,
+      "selected_epoch": 21,
+      "stopped_early": true,
+      "train_seconds": 1160.8513625999913,
+      "inference_ms_per_image": 0.2935149746891714,
+      "peak_process_rss_bytes": 4770156544,
+      "checkpoint": "results/models/06_sequence/attention_ecc3bbfa1d5d/lstm_attention_seed2026.pt",
+      "checkpoint_sha256": "16a1f83a8b272a5c4b5f92b5b0b16c622717109cb89cfe972b332c68106176bd",
+      "train_loss": 0.6805788994789946,
+      "train_accuracy": 0.7748839147517561,
+      "train_macro_f1": 0.6379531286174654,
+      "validation_loss": 1.0366130613689895,
+      "validation_accuracy": 0.6830535571542766,
+      "validation_macro_f1": 0.5020770471129572,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6660590986186421,
+        0.7015762566523215
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.46943724016115357,
+        0.5248059166307196
+      ]
+    }
+  ],
+  "artifacts_sha256": {
+    "all_runs.csv": "09edf23c3c80786f65972fcb58cb0c7a5f4787fda48ccde18dcb722d897d7c3e",
+    "cost_feasibility.json": "9ec7e6db1039a1ccb782a805aa45846f323ea40ef3da27e0d3beb7b6609df9e4",
+    "design.json": "35279fed041d3a6a2ba6bba1aa35eecad766f428a96193e5857f0d56675dd6f3",
+    "lstm_attention_seed123_history.csv": "e29aa4972dd02a59e80495c425a0871aa7b33a07c0565fd81302eafde5cd3b38",
+    "lstm_attention_seed123_metrics.json": "8c8eb9518cb4eca01c73d6bad02d5c363e08de77684b07c3fca85957095e2dda",
+    "lstm_attention_seed123_per_class.json": "05cfd96021c9be8b2709df0137d77cc86a4f32f54a00ba90ceaf56b89efae860",
+    "lstm_attention_seed123_predictions.csv.gz": "f52496b1535e1156b8b17ee9f2b1df0aaa90c7b33824475fe5b3ab717acb4dc9",
+    "lstm_attention_seed2026_history.csv": "856a8875410ac456ef32b96d24d724a238c62b89427d99b9b0e39a3318c65051",
+    "lstm_attention_seed2026_metrics.json": "7e95422a97dba6ce1baa920e5dc26381e7cbc4d71e8c3dd3b78c6e411aed0f62",
+    "lstm_attention_seed2026_per_class.json": "b1cc5cbf6783841e45d00a7057775d9de44050719f7666d91371b245bad8cce5",
+    "lstm_attention_seed2026_predictions.csv.gz": "4db0db3fc205d8dc619b53e2ed5fae5df4a8cb452d5a823a8d4e38b3c5c42646",
+    "lstm_attention_seed42_history.csv": "2560c3a8775831750a006c9de9112f2228438a51b2327faf7e981f22aee0f749",
+    "lstm_attention_seed42_metrics.json": "b81c14c38b8beb1a0f2d108d8c43bfbaddb09665c604f9bbf7912453fa075c3e",
+    "lstm_attention_seed42_per_class.json": "2ab71096f299398dfbf1e9df793a0ecdf83f1880e517d14c6d95f2491c53883c",
+    "lstm_attention_seed42_predictions.csv.gz": "98a72082cf73e1f59584c0244201b900d0f5a8199a46dfc8fbd4f6ebc5c14126"
+  }
+}

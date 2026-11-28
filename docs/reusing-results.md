@@ -1,6 +1,8 @@
+> **Selección de 23 clases ejecutada.** La publicación `20261127T174324-743e24ed` conserva 48.344 fotos: train 33.596, validation 7.506 y test 7.242. Costumes y Tailored Waistcoat están excluidas. 02–06 tienen resultados guardados; la revisión de archivos está en `docs/notebooks-02-06-verification.json`. No se ha repetido CLIP ni entrenamiento durante la revisión.
+
 # Reutilizar el 02 ejecutado
 
-La selección vigente es `20261125T152902-c912cdcc`: 48.376 fotos, 25 clases;
+La selección histórica de 25 clases es `20261125T152902-c912cdcc`: 48.376 fotos, 25 clases;
 train 33.618, validation 7.515 y test 7.243. No conserva Baby/Children.
 `results/data_preparation/CURRENT.json` señala su copia verificada compartida.
 El análisis completo original también se conserva y no se sobrescribe.

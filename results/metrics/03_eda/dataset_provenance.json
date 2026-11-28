@@ -1,6 +1,6 @@
 {
-  "dataset_run": "20261125T152902-c912cdcc",
-  "manifest_sha256": "004ec4f4bd064deceee286d1699eea3c4a5131ef8fd4ef299bb2e2ca6014df84",
-  "train_images": 33618,
-  "validation_images": 7515
+  "dataset_run": "20261127T174324-743e24ed",
+  "manifest_sha256": "063ad49bf980411be6258c1e08ed4393edea70d82b10e5611d3c7e4884b2af19",
+  "train_images": 33596,
+  "validation_images": 7506
 }

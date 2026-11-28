@@ -1,6 +1,6 @@
 {
   "verified_date": "2026-11-25",
-  "status": "notebook02_student_execution_validated",
+  "status": "historical_25_class_results_current_23_class_verification_in_notebooks_02_06_report",
   "dataset_run": "20261125T152902-c912cdcc",
   "images": 48376,
   "classes": 25,
@@ -26,5 +26,6 @@
   "dense_experiment_id": "143ad91452347fef",
   "dense_artifact_hashes_verified": 27,
   "dense_checkpoints_verified": 6,
-  "gallery_synthetic_tests_passed": 3
+  "gallery_synthetic_tests_passed": 3,
+  "current_selection_note": "23 clases ejecutadas. Ver docs/notebooks-02-06-verification.json; los campos antiguos de este archivo se conservan como historial."
 }

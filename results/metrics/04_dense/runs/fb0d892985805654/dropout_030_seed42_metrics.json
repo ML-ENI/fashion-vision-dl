@@ -1,0 +1,29 @@
+{
+  "variant": "dropout_030",
+  "seed": 42,
+  "dropout": 0.3,
+  "parameters": 986471,
+  "approx_linear_flops_per_image": 1972672,
+  "epochs_run": 17,
+  "selected_epoch": 15,
+  "stopped_early": true,
+  "train_seconds": 226.6414020000011,
+  "inference_ms_per_image": 0.03428284039426458,
+  "peak_process_rss_bytes": 3036278784,
+  "checkpoint": "results\\models\\04_dense\\fb0d892985805654\\dropout_030_seed42.pt",
+  "checkpoint_sha256": "312bd49a2c9e8650cc3165c9e0a7ccbcb4a4a43f53bfaf7d82a442fe935c14a1",
+  "train_loss": 1.3435689837737572,
+  "train_accuracy": 0.5894154065960233,
+  "train_macro_f1": 0.26363900287968334,
+  "validation_loss": 1.3884827295939128,
+  "validation_accuracy": 0.5814015454303224,
+  "validation_macro_f1": 0.2520492451619995,
+  "validation_group_bootstrap_ci95_accuracy": [
+    0.5595201057792035,
+    0.6016095665692341
+  ],
+  "validation_group_bootstrap_ci95_macro_f1": [
+    0.24045533538828495,
+    0.26138884839029847
+  ]
+}

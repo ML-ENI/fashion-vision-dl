@@ -1,0 +1,343 @@
+{
+  "status": "completed",
+  "experiment_id": "fb0d892985805654",
+  "dataset_run": "20261127T174324-743e24ed",
+  "config": {
+    "version": "1.0.0",
+    "frozen_before_training": "2026-11-23",
+    "purpose": "Dense baseline on all eligible photographs, without artificial class balance",
+    "architecture": {
+      "image_size": 64,
+      "channels": 3,
+      "hidden_dims": [
+        80,
+        32
+      ],
+      "activation": "ReLU",
+      "classes": 23
+    },
+    "training": {
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "max_epochs": 30,
+      "patience": 5,
+      "batch_size": 32,
+      "optimizer": "Adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "class_weights": false,
+      "augmentation": false,
+      "threads": 4,
+      "device": "cpu",
+      "deterministic": true
+    },
+    "variants": [
+      {
+        "name": "baseline",
+        "dropout": 0.0
+      },
+      {
+        "name": "dropout_030",
+        "dropout": 0.3
+      }
+    ],
+    "normalization": "per-channel moments of all train RGB64 pixels; no sampling",
+    "checkpoint": "maximum validation macro-F1; first epoch wins ties",
+    "early_stopping": "stop after 5 successive epochs without validation loss decreasing by more than 0.0; different from checkpoint selection",
+    "primary_analysis": "all three seeds; mean and sample standard deviation; no selection of best seed",
+    "illustration_seed": 42,
+    "bootstrap": {
+      "unit": "group_id",
+      "draws": 300,
+      "seed": 42
+    },
+    "test_policy": "do not load or evaluate test images in this notebook",
+    "scope_limits": [
+      "no optimizer, width or depth search; those are future registered ablations",
+      "validation is used for stopping and selection, so this is not a final unbiased estimate",
+      "no CNN trained yet: do not conclude architecture superiority",
+      "evaluation describes selected garment types after quality controls, not the whole catalog"
+    ],
+    "sources": [
+      "https://docs.pytorch.org/docs/2.7/generated/torch.nn.CrossEntropyLoss.html",
+      "https://docs.pytorch.org/docs/2.7/notes/randomness.html"
+    ],
+    "cost_feasibility": {
+      "max_total_training_seconds": 5400,
+      "safety_factor": 1.25,
+      "decision": "Keep every eligible train product if the measured upper estimate fits 90 minutes for six local CPU fits. Otherwise stop for an explicit computational amendment; no automatic photo cap.",
+      "pilot_seed": 901
+    }
+  },
+  "identity": {
+    "manifest_sha256": "063ad49bf980411be6258c1e08ed4393edea70d82b10e5611d3c7e4884b2af19",
+    "sources": {
+      "config/dense_baseline_v1.json": "bc909ed09536f3a9cf3c31367bd312e17efe69e57335ccb1a6570bf805e34cd2",
+      "config/experimental_protocol_v1.json": "3bfb0dd8ac1c760543742e0a7eadd6c4321f31d720420fcdb043173bb8acff53",
+      "src/models/dense.py": "688afb2e8be29544a134adb924545eec33f3b3d62f7ecf06061cc952b6d63c95",
+      "src/training/dense_experiment.py": "a8dd059fb11c373a4e1d9342ab7f1762e98a55355a6e108e8f81ca8fdcb5c102"
+    },
+    "versions": {
+      "torch": "2.7.1+cpu",
+      "numpy": "2.1.3",
+      "pandas": "2.2.3",
+      "Pillow": "11.0.0",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel"
+  },
+  "normalization": {
+    "mean": [
+      0.8253277294462379,
+      0.8100232810216523,
+      0.8068842628941927
+    ],
+    "std": [
+      0.26548410247755094,
+      0.2779281681851216,
+      0.27598308554985895
+    ],
+    "image_size": 64,
+    "partition": "train",
+    "pixels_per_channel": 137609216,
+    "method": "population pixel moments after RGB64 Lanczos resize"
+  },
+  "hardware": {
+    "device": "cpu",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "physical_cores": 6,
+    "threads_used": 4,
+    "ram_total_bytes": 16938582016
+  },
+  "test_images_opened": 0,
+  "test_predictions_generated": 0,
+  "cost_feasibility": {
+    "dataset_run": "20261127T174324-743e24ed",
+    "train_images": 33596,
+    "validation_images": 7506,
+    "pilot_epoch_seconds": 11.196056200002204,
+    "peak_process_rss_bytes": 3008200704,
+    "conservative_six_fit_upper_seconds": 2519.112645000496,
+    "budget_seconds": 5400,
+    "fits_budget": true,
+    "sampling_applied": false,
+    "decision": "keep_all_eligible_images",
+    "note": "Pilot weights discarded; no pilot prediction or metric used for selection. Includes evaluation time; preprocessing separate."
+  },
+  "cost_notes": {
+    "train_seconds": "includes all epoch train and train/validation evaluation; excludes resize and final artifact export",
+    "latency": "median of 3 warmed CPU passes over disk-backed normalized arrays; excludes JPEG decode, resize and normalization, but may include OS paging or disk reads",
+    "peak_process_rss_bytes": "50ms sampled entire Python process including mapped file pages and datasets; not incremental tensor memory",
+    "FLOPs": "2 per dense weight per image; excludes activations, bias, normalization and softmax"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "seed": 42,
+      "dropout": 0.0,
+      "parameters": 986471,
+      "approx_linear_flops_per_image": 1972672,
+      "epochs_run": 15,
+      "selected_epoch": 12,
+      "stopped_early": true,
+      "train_seconds": 170.92677469999762,
+      "inference_ms_per_image": 0.03415432986985436,
+      "peak_process_rss_bytes": 3036704768,
+      "checkpoint": "results\\models\\04_dense\\fb0d892985805654\\baseline_seed42.pt",
+      "checkpoint_sha256": "5bdca486fd70d82d62e7a266434f6b521faf46b16ce98acfd26b5c44127a8e85",
+      "train_loss": 0.9295997082981301,
+      "train_accuracy": 0.7044886295987618,
+      "train_macro_f1": 0.5027097707057869,
+      "validation_loss": 1.1004880119920126,
+      "validation_accuracy": 0.6729283240074607,
+      "validation_macro_f1": 0.4691743504819836,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6556558251431802,
+        0.6905994008619672
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.43777905311979304,
+        0.487935003676276
+      ]
+    },
+    {
+      "variant": "baseline",
+      "seed": 123,
+      "dropout": 0.0,
+      "parameters": 986471,
+      "approx_linear_flops_per_image": 1972672,
+      "epochs_run": 12,
+      "selected_epoch": 9,
+      "stopped_early": true,
+      "train_seconds": 167.17788590000418,
+      "inference_ms_per_image": 0.03287601918464606,
+      "peak_process_rss_bytes": 3040256000,
+      "checkpoint": "results\\models\\04_dense\\fb0d892985805654\\baseline_seed123.pt",
+      "checkpoint_sha256": "70b3e73a3d223317aa5a47d3097f49d09443dade9508f0f2d8f4072cd53b2786",
+      "train_loss": 0.9976708976580055,
+      "train_accuracy": 0.6809739254673175,
+      "train_macro_f1": 0.4844592339401409,
+      "validation_loss": 1.1484700957521132,
+      "validation_accuracy": 0.6508126831867839,
+      "validation_macro_f1": 0.42409455632535326,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6342195980827398,
+        0.6688249852205116
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.406671070021491,
+        0.44336054925966883
+      ]
+    },
+    {
+      "variant": "baseline",
+      "seed": 2026,
+      "dropout": 0.0,
+      "parameters": 986471,
+      "approx_linear_flops_per_image": 1972672,
+      "epochs_run": 14,
+      "selected_epoch": 9,
+      "stopped_early": true,
+      "train_seconds": 163.9699971000009,
+      "inference_ms_per_image": 0.03393154809430068,
+      "peak_process_rss_bytes": 3036135424,
+      "checkpoint": "results\\models\\04_dense\\fb0d892985805654\\baseline_seed2026.pt",
+      "checkpoint_sha256": "fb0a8f37cc0dde440e57cbfc2df43e16b4e5580dc647e0109ac4150908560cd3",
+      "train_loss": 0.9821489745484234,
+      "train_accuracy": 0.6857661626384093,
+      "train_macro_f1": 0.48250645119343594,
+      "validation_loss": 1.1231462033691324,
+      "validation_accuracy": 0.6610711430855316,
+      "validation_macro_f1": 0.4503368311501487,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6423037506982217,
+        0.6795843416294894
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.4217304301591495,
+        0.47155668887133956
+      ]
+    },
+    {
+      "variant": "dropout_030",
+      "seed": 42,
+      "dropout": 0.3,
+      "parameters": 986471,
+      "approx_linear_flops_per_image": 1972672,
+      "epochs_run": 17,
+      "selected_epoch": 15,
+      "stopped_early": true,
+      "train_seconds": 226.6414020000011,
+      "inference_ms_per_image": 0.03428284039426458,
+      "peak_process_rss_bytes": 3036278784,
+      "checkpoint": "results\\models\\04_dense\\fb0d892985805654\\dropout_030_seed42.pt",
+      "checkpoint_sha256": "312bd49a2c9e8650cc3165c9e0a7ccbcb4a4a43f53bfaf7d82a442fe935c14a1",
+      "train_loss": 1.3435689837737572,
+      "train_accuracy": 0.5894154065960233,
+      "train_macro_f1": 0.26363900287968334,
+      "validation_loss": 1.3884827295939128,
+      "validation_accuracy": 0.5814015454303224,
+      "validation_macro_f1": 0.2520492451619995,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.5595201057792035,
+        0.6016095665692341
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.24045533538828495,
+        0.26138884839029847
+      ]
+    },
+    {
+      "variant": "dropout_030",
+      "seed": 123,
+      "dropout": 0.3,
+      "parameters": 986471,
+      "approx_linear_flops_per_image": 1972672,
+      "epochs_run": 22,
+      "selected_epoch": 21,
+      "stopped_early": true,
+      "train_seconds": 319.39433269999427,
+      "inference_ms_per_image": 0.03512276845165935,
+      "peak_process_rss_bytes": 3036327936,
+      "checkpoint": "results\\models\\04_dense\\fb0d892985805654\\dropout_030_seed123.pt",
+      "checkpoint_sha256": "07cdb0dfc23b70295fceca5072920b64f80e013bb14aaa772e37a4febf754ab4",
+      "train_loss": 1.3183569386894185,
+      "train_accuracy": 0.5833432551494225,
+      "train_macro_f1": 0.24259887192659227,
+      "validation_loss": 1.3796284771778728,
+      "validation_accuracy": 0.5746069810818012,
+      "validation_macro_f1": 0.23913401517846647,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.5537041767369948,
+        0.5953956195003897
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.2298216008093704,
+        0.24700450315226918
+      ]
+    },
+    {
+      "variant": "dropout_030",
+      "seed": 2026,
+      "dropout": 0.3,
+      "parameters": 986471,
+      "approx_linear_flops_per_image": 1972672,
+      "epochs_run": 23,
+      "selected_epoch": 20,
+      "stopped_early": true,
+      "train_seconds": 323.6443294000055,
+      "inference_ms_per_image": 0.03059417799150791,
+      "peak_process_rss_bytes": 3036450816,
+      "checkpoint": "results\\models\\04_dense\\fb0d892985805654\\dropout_030_seed2026.pt",
+      "checkpoint_sha256": "28d6918a4f050e41511b47151f2a72720b321016d893270e47ed2d603ae23ca3",
+      "train_loss": 1.325870748119193,
+      "train_accuracy": 0.5898023574235028,
+      "train_macro_f1": 0.2519176784436057,
+      "validation_loss": 1.3783207797318053,
+      "validation_accuracy": 0.5784705568878231,
+      "validation_macro_f1": 0.24537041609532295,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.5567818566979683,
+        0.5998477108998992
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.2361323178575814,
+        0.2526340493056086
+      ]
+    }
+  ],
+  "artifacts_sha256": {
+    "all_runs.csv": "7de37fd23f22b10a348cd47013f7108479200a3f773e7f48ee27470a66723b26",
+    "baseline_seed123_history.csv": "68f5171f693015bef0b5d2fdba8fa594b27c5d3ee7e20878bc5f6c68162e117c",
+    "baseline_seed123_metrics.json": "30b3201cd67c288b16f7a7a3dcffcc01e4f5b200d25e976b45ec1c1d65fe2cd9",
+    "baseline_seed123_per_class.json": "f8dde16c53e7e503021b9b168f3ea2df727cf7404409e4035d6bd15c8e910649",
+    "baseline_seed123_predictions.csv.gz": "3814687f0dc3866263209cb9f1957efdaca0bff5a4cc0e62a3effcc291795f1d",
+    "baseline_seed2026_history.csv": "a231b716485fc67b73744ddd52ae2bb8da8db679ae111cfbf2285f9359b3a58e",
+    "baseline_seed2026_metrics.json": "34e4ee87db17a6afb568c9920397ac415181b9485e04c98284e6bb5a6b73675f",
+    "baseline_seed2026_per_class.json": "2f5c688c536a807ef85d58683354abefeb3407a6a5566c4cd2f86a329d386501",
+    "baseline_seed2026_predictions.csv.gz": "dd4f50e3d315b990437fb0cf3b9c3c55ce66ddbad313591e0107dc8088d7e415",
+    "baseline_seed42_history.csv": "76d544f56bd4060250682579c19cea47ae402ede05ac1a27990405d78525c8c8",
+    "baseline_seed42_metrics.json": "fa689ebd783a1f225eae0bb20b6e3c3f713be6b008d79b3c00a278153141dc42",
+    "baseline_seed42_per_class.json": "dda37fedba99cbaad363d1fb90f999cec9d4e83be3e962ee4287b59b496cd527",
+    "baseline_seed42_predictions.csv.gz": "e391b55ec36c3aed0c62ee4fb15b0431d734e043c6c8740e142ad2e3788db06a",
+    "cost_feasibility.json": "aa62e2da9b849000acbd0d4cb39a97378ec465cb87ce2eb430d8d93c8ceec5d2",
+    "design.json": "1245ab01fed9b308ed9e553e692dd5e44c33dfb5230611b0fd2177045702a75e",
+    "dropout_030_seed123_history.csv": "3665b8bd14a1a9c13179392b33deb40b7eeb2dbada89ae83471c9e0f6d5a2267",
+    "dropout_030_seed123_metrics.json": "1b3f0d35772dc37678dd42c03ff1f91c07ac785b417e9f98b4ec96380a88b12d",
+    "dropout_030_seed123_per_class.json": "a62c59116e49f3abda9cf387b50f37c0be63e86259f7f1fffc1fca1d7deab624",
+    "dropout_030_seed123_predictions.csv.gz": "b15dc7a42f37d9aa381d13be09b5c11d665336c017c6b809aff187d14b019301",
+    "dropout_030_seed2026_history.csv": "1a21b8387d5fdf26d63dceb661d893e93ba0189b19ddf025a3348699b191510b",
+    "dropout_030_seed2026_metrics.json": "440b5c900d3532166d6a5d8b9f5893161eeeb49fc7e9143f83edff02333cd127",
+    "dropout_030_seed2026_per_class.json": "debd2e6cba8029f72a39ee7c52604ed5cd75f42d164b2dd657ec5813b2a87d73",
+    "dropout_030_seed2026_predictions.csv.gz": "6baaa03f0af850472e46dcd22135bc55c225eebecdd2c21cbf7f225689905fb4",
+    "dropout_030_seed42_history.csv": "20e7639fa13abb21052ba18bb916a97e2d9eee2c7c982d5b503f4f24a028f1cb",
+    "dropout_030_seed42_metrics.json": "afefc0c265da65a1096e8d433878e427bcef1360453952f9213b994d7afd9151",
+    "dropout_030_seed42_per_class.json": "492e90e42b737dac62bb42a62c7970f14406f6228ae55aad8bf1fadd18d643b3",
+    "dropout_030_seed42_predictions.csv.gz": "11e90092214c48a0e2ad5b0ba7f6fd306553e4994f5766e0d43e074604dda692"
+  }
+}

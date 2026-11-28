@@ -1,5 +1,5 @@
 {
-  "status": "student_execution_saved_artifacts_verified",
+  "status": "historical_25_class_results_current_23_class_verification_in_notebooks_02_06_report",
   "updated_date": "2026-11-25",
   "notebook": "notebooks/04_dense_mlp.ipynb",
   "experiment_id": "143ad91452347fef",
@@ -18,5 +18,6 @@
   "train_images": 33618,
   "validation_images": 7515,
   "new_training_default_enabled": false,
-  "limits": "Validation también selecciona épocas. Costumes sin validation. 05–12 permanecen como planes; 09 añade la comparación sin/suave/fuerte sin ejecutarla."
+  "limits": "Validation también selecciona épocas. Costumes sin validation. 05–12 permanecen como planes; 09 añade la comparación sin/suave/fuerte sin ejecutarla.",
+  "current_selection_note": "23 clases ejecutadas. Ver docs/notebooks-02-06-verification.json; los campos antiguos de este archivo se conservan como historial."
 }

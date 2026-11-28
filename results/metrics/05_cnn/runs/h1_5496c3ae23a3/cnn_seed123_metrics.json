@@ -1,0 +1,29 @@
+{
+  "variant": "cnn",
+  "seed": 123,
+  "batchnorm": false,
+  "parameters": 926263,
+  "approx_flops_per_image": 33507296,
+  "epochs_run": 10,
+  "selected_epoch": 7,
+  "stopped_early": false,
+  "train_seconds": 1175.047584,
+  "inference_ms_per_image": 0.991071702639108,
+  "peak_process_rss_bytes": 3107262464,
+  "checkpoint": "results/models/05_cnn/h1_5496c3ae23a3/cnn_seed123.pt",
+  "checkpoint_sha256": "05ebe96e9c0618720c26503e8b81026488653e8a5da093f68a4dbfb432da3a6e",
+  "train_loss": 0.3799979481750733,
+  "train_accuracy": 0.8687046076913918,
+  "train_macro_f1": 0.7945461921901441,
+  "validation_loss": 0.8516857713310044,
+  "validation_accuracy": 0.7523314681588062,
+  "validation_macro_f1": 0.5994057579568869,
+  "validation_group_bootstrap_ci95_accuracy": [
+    0.7351881336437178,
+    0.7683027012447506
+  ],
+  "validation_group_bootstrap_ci95_macro_f1": [
+    0.5625206504879137,
+    0.6261714249913084
+  ]
+}

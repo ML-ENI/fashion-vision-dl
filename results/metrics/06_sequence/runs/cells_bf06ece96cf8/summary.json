@@ -1,0 +1,511 @@
+{
+  "status": "completed",
+  "phase": "cells",
+  "experiment_id": "cells_bf06ece96cf8",
+  "dataset_run": "20261127T174324-743e24ed",
+  "config": {
+    "version": "1.0.0",
+    "frozen_before_training": "2026-11-26",
+    "purpose": "06: images read as sequences; RNN, LSTM and GRU, attention readout and reading order, same photos and training budget as 04-05",
+    "architecture": {
+      "image_size": 64,
+      "steps": 64,
+      "features_per_step": 192,
+      "hidden_size": 128,
+      "layers": 1,
+      "classes": 23
+    },
+    "size_policy": "Same hidden state (128) for every cell, so cells are compared with the same memory. Parameters differ by cell and are far below the Dense of 04; Dense and CNN are reported as references, not as a parameter-matched contrast. Matching about 1 M parameters would make each epoch 5-10 times slower on CPU.",
+    "training": {
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "max_epochs": 30,
+      "patience": 5,
+      "batch_size": 32,
+      "optimizer": "Adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "class_weights": false,
+      "augmentation": false,
+      "threads": 4,
+      "device": "cpu",
+      "deterministic": true
+    },
+    "phases": {
+      "cells": {
+        "question": "Which recurrent cell reads the columns best? Simple RNN, LSTM and GRU with the last state",
+        "variants": [
+          {
+            "name": "rnn",
+            "cell": "rnn",
+            "readout": "last",
+            "orientation": "columns"
+          },
+          {
+            "name": "lstm",
+            "cell": "lstm",
+            "readout": "last",
+            "orientation": "columns"
+          },
+          {
+            "name": "gru",
+            "cell": "gru",
+            "readout": "last",
+            "orientation": "columns"
+          }
+        ],
+        "max_total_training_seconds": 25200
+      },
+      "attention": {
+        "question": "Does attention over all states help the same LSTM? Only the readout changes",
+        "variants": [
+          {
+            "name": "lstm_attention",
+            "cell": "lstm",
+            "readout": "attention",
+            "orientation": "columns"
+          }
+        ],
+        "max_total_training_seconds": 7200,
+        "requires": "cells"
+      },
+      "rows": {
+        "question": "H6: does the reading order matter? The same LSTM reading rows instead of columns",
+        "variants": [
+          {
+            "name": "lstm_rows",
+            "cell": "lstm",
+            "readout": "last",
+            "orientation": "rows"
+          }
+        ],
+        "max_total_training_seconds": 7200,
+        "requires": "cells"
+      }
+    },
+    "phase_order": "cells first; attention and rows only after cells results are saved",
+    "normalization": "same RGB64 per-channel train moments as 04 (shared cache), applied before building the sequence",
+    "checkpoint": "maximum validation macro-F1; first epoch wins ties",
+    "early_stopping": "stop after 5 successive epochs without validation loss decreasing; different from checkpoint selection",
+    "primary_analysis": "all three seeds; paired by seed; no selection of best seed or best cell for illustration",
+    "illustration": {
+      "seed": 42,
+      "variant": "lstm"
+    },
+    "bootstrap": {
+      "unit": "group_id",
+      "draws": 300,
+      "seed": 42
+    },
+    "test_policy": "do not load or evaluate test images in this notebook",
+    "cost_feasibility": {
+      "pilot_seed": 901,
+      "safety_factor": 1.25,
+      "decision": "Measure one real epoch per variant of the phase. Train only if the conservative estimate for three seeds fits the phase budget; otherwise stop for an explicit amendment. Never cap photos automatically.",
+      "amendment": "On 2026-11-26, before any recurrent training, budgets of 5 h (cells, 9 fits), 2 h (attention, 3 fits) and 2 h (rows, 3 fits) were registered after a CPU micro-benchmark of 0.4-1.2 min per training epoch."
+    },
+    "scope_limits": [
+      "one recurrent layer, unidirectional; bidirectional, stacked and CNN+RNN variants are optional extensions",
+      "8x8 patches are not run: they change the neighbourhood represented",
+      "validation is used for stopping and selection, so these are not final unbiased estimates",
+      "attention weights show where the readout looks, not why the class is predicted",
+      "evaluation describes the selected garment types after quality controls, not the whole catalogue"
+    ]
+  },
+  "identity": {
+    "phase": "cells",
+    "manifest_sha256": "063ad49bf980411be6258c1e08ed4393edea70d82b10e5611d3c7e4884b2af19",
+    "sources": {
+      "config/sequence_v1.json": "5e3907adf534f75a59e523ecfe4bb48810fce3ed3e9548cb197125c2ae185369",
+      "config/experimental_protocol_v1.json": "3bfb0dd8ac1c760543742e0a7eadd6c4321f31d720420fcdb043173bb8acff53",
+      "src/models/sequence.py": "2d2b383c875aa57b71da001649cfa9435dbaf124ab6e4b0f9899fe53fe3e4fec",
+      "src/training/sequence_experiment.py": "fe83ddfc78163450d89473e42cb81e807f3f7e3bfe133a1f9aaba7dc111d9812",
+      "src/training/phased_experiment.py": "b2a86a93d5fe3985ac2888627dd78ec64e94a910127e338a816a5429e9e63567",
+      "src/training/dense_experiment.py": "a8dd059fb11c373a4e1d9342ab7f1762e98a55355a6e108e8f81ca8fdcb5c102"
+    },
+    "versions": {
+      "torch": "2.7.1+cpu",
+      "numpy": "2.1.3",
+      "pandas": "2.2.3",
+      "Pillow": "11.0.0",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel"
+  },
+  "normalization": {
+    "mean": [
+      0.8253277294462379,
+      0.8100232810216523,
+      0.8068842628941927
+    ],
+    "std": [
+      0.26548410247755094,
+      0.2779281681851216,
+      0.27598308554985895
+    ],
+    "image_size": 64,
+    "partition": "train",
+    "pixels_per_channel": 137609216,
+    "method": "population pixel moments after RGB64 Lanczos resize"
+  },
+  "hardware": {
+    "device": "cpu",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "physical_cores": 6,
+    "threads_used": 4,
+    "ram_total_bytes": 16938582016
+  },
+  "test_images_opened": 0,
+  "test_predictions_generated": 0,
+  "cost_feasibility": {
+    "phase": "cells",
+    "dataset_run": "20261127T174324-743e24ed",
+    "train_images": 33596,
+    "validation_images": 7506,
+    "pilot_epoch_seconds": 69.84040126666271,
+    "pilot_epoch_seconds_by_variant": {
+      "rnn": 82.17047670000466,
+      "lstm": 47.572549199991045,
+      "gru": 79.77817789999244
+    },
+    "peak_process_rss_bytes": 5200367616,
+    "fits": 9,
+    "conservative_upper_seconds": 23571.135427498666,
+    "budget_seconds": 25200,
+    "fits_budget": true,
+    "sampling_applied": false,
+    "decision": "keep_all_eligible_images",
+    "note": "Pilot weights discarded; no pilot metric used. Includes train and validation evaluation; preprocessing separate."
+  },
+  "cost_notes": {
+    "train_seconds": "all epochs, including train and validation evaluation; excludes resize",
+    "FLOPs": "2 per multiply-add in convolutions, recurrent cells and linear layers; excludes bias, activations, pooling, normalization and softmax"
+  },
+  "runs": [
+    {
+      "variant": "rnn",
+      "seed": 42,
+      "cell": "rnn",
+      "readout": "last",
+      "orientation": "columns",
+      "parameters": 44183,
+      "approx_flops_per_image": 5248768,
+      "epochs_run": 30,
+      "selected_epoch": 25,
+      "stopped_early": false,
+      "train_seconds": 997.2523437999916,
+      "inference_ms_per_image": 0.17228635758112967,
+      "peak_process_rss_bytes": 5163888640,
+      "checkpoint": "results/models/06_sequence/cells_bf06ece96cf8/rnn_seed42.pt",
+      "checkpoint_sha256": "219cb5391cc6b3a6e20254c1d1243fb13f5059e6952025bcebd8ac5d3d0c6aee",
+      "train_loss": 2.2115872033736097,
+      "train_accuracy": 0.27592570544112394,
+      "train_macro_f1": 0.08578393890525787,
+      "validation_loss": 2.2050625391715437,
+      "validation_accuracy": 0.28723687716493473,
+      "validation_macro_f1": 0.0833444648313988,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.2649007486209348,
+        0.305371214940305
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.07749738908515873,
+        0.08847917382317878
+      ]
+    },
+    {
+      "variant": "rnn",
+      "seed": 123,
+      "cell": "rnn",
+      "readout": "last",
+      "orientation": "columns",
+      "parameters": 44183,
+      "approx_flops_per_image": 5248768,
+      "epochs_run": 7,
+      "selected_epoch": 1,
+      "stopped_early": true,
+      "train_seconds": 334.0493601000053,
+      "inference_ms_per_image": 0.18246826538755917,
+      "peak_process_rss_bytes": 5164490752,
+      "checkpoint": "results/models/06_sequence/cells_bf06ece96cf8/rnn_seed123.pt",
+      "checkpoint_sha256": "27b2f0fb9ee8096b33bad7775afcf7f8f892a9716bee800c3b0a0e57d191c6f1",
+      "train_loss": 2.6420546142327415,
+      "train_accuracy": 0.15808429574949398,
+      "train_macro_f1": 0.01186999992177556,
+      "validation_loss": 2.621412495247942,
+      "validation_accuracy": 0.1540101252331468,
+      "validation_macro_f1": 0.011604911005591639,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.13980488908124386,
+        0.16761306122261177
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.010665811689559943,
+        0.012482773000893456
+      ]
+    },
+    {
+      "variant": "rnn",
+      "seed": 2026,
+      "cell": "rnn",
+      "readout": "last",
+      "orientation": "columns",
+      "parameters": 44183,
+      "approx_flops_per_image": 5248768,
+      "epochs_run": 14,
+      "selected_epoch": 1,
+      "stopped_early": true,
+      "train_seconds": 863.1030773999955,
+      "inference_ms_per_image": 0.21650830002710925,
+      "peak_process_rss_bytes": 5164204032,
+      "checkpoint": "results/models/06_sequence/cells_bf06ece96cf8/rnn_seed2026.pt",
+      "checkpoint_sha256": "8a11417e5af6a0941a18658a3bf0d00e30ab59eb5295b06519d3100441d1283f",
+      "train_loss": 2.6361548366653365,
+      "train_accuracy": 0.15808429574949398,
+      "train_macro_f1": 0.01186999992177556,
+      "validation_loss": 2.622261488498004,
+      "validation_accuracy": 0.1540101252331468,
+      "validation_macro_f1": 0.011604911005591639,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.13980488908124386,
+        0.16761306122261177
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.010665811689559943,
+        0.012482773000893456
+      ]
+    },
+    {
+      "variant": "lstm",
+      "seed": 42,
+      "cell": "lstm",
+      "readout": "last",
+      "orientation": "columns",
+      "parameters": 167831,
+      "approx_flops_per_image": 20977408,
+      "epochs_run": 27,
+      "selected_epoch": 25,
+      "stopped_early": true,
+      "train_seconds": 1188.163041000007,
+      "inference_ms_per_image": 0.27475551558587014,
+      "peak_process_rss_bytes": 5208027136,
+      "checkpoint": "results/models/06_sequence/cells_bf06ece96cf8/lstm_seed42.pt",
+      "checkpoint_sha256": "846d4a3b39fdc915991628299e92644384e21b5d485bcffd4ead92d4581f5c83",
+      "train_loss": 0.7497135891362533,
+      "train_accuracy": 0.7509524943445648,
+      "train_macro_f1": 0.5945664718490746,
+      "validation_loss": 1.07865270590293,
+      "validation_accuracy": 0.6640021316280309,
+      "validation_macro_f1": 0.4842509200339908,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6447328979535422,
+        0.6819068188080024
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.4486266136032127,
+        0.5079808646890333
+      ]
+    },
+    {
+      "variant": "lstm",
+      "seed": 123,
+      "cell": "lstm",
+      "readout": "last",
+      "orientation": "columns",
+      "parameters": 167831,
+      "approx_flops_per_image": 20977408,
+      "epochs_run": 22,
+      "selected_epoch": 22,
+      "stopped_early": true,
+      "train_seconds": 972.4133166999964,
+      "inference_ms_per_image": 0.2505078737003232,
+      "peak_process_rss_bytes": 5211668480,
+      "checkpoint": "results/models/06_sequence/cells_bf06ece96cf8/lstm_seed123.pt",
+      "checkpoint_sha256": "b72f27adee69796b650dc0834e81a8a96f0af9a13419947a67a6d833918dfbc5",
+      "train_loss": 0.7619949306373242,
+      "train_accuracy": 0.7492260983450411,
+      "train_macro_f1": 0.5931028243032995,
+      "validation_loss": 1.0625929252135096,
+      "validation_accuracy": 0.675193178790301,
+      "validation_macro_f1": 0.4839563685255052,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6573294103684297,
+        0.6953558414078563
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.44547916719953295,
+        0.5099920478244006
+      ]
+    },
+    {
+      "variant": "lstm",
+      "seed": 2026,
+      "cell": "lstm",
+      "readout": "last",
+      "orientation": "columns",
+      "parameters": 167831,
+      "approx_flops_per_image": 20977408,
+      "epochs_run": 24,
+      "selected_epoch": 24,
+      "stopped_early": true,
+      "train_seconds": 1068.272494299992,
+      "inference_ms_per_image": 0.24511353583939924,
+      "peak_process_rss_bytes": 5211402240,
+      "checkpoint": "results/models/06_sequence/cells_bf06ece96cf8/lstm_seed2026.pt",
+      "checkpoint_sha256": "c971b622add443e4fdc3092b9ae0d3a9d391f4db9fd9e0fe67c8db7e29ae5d06",
+      "train_loss": 0.7609145790498191,
+      "train_accuracy": 0.7476782950351232,
+      "train_macro_f1": 0.5809640674161053,
+      "validation_loss": 1.0899884528615713,
+      "validation_accuracy": 0.6686650679456435,
+      "validation_macro_f1": 0.47046419501603626,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6514842931275486,
+        0.6868821750467765
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.4357874389776804,
+        0.4976029787350112
+      ]
+    },
+    {
+      "variant": "gru",
+      "seed": 42,
+      "cell": "gru",
+      "readout": "last",
+      "orientation": "columns",
+      "parameters": 126615,
+      "approx_flops_per_image": 15734528,
+      "epochs_run": 17,
+      "selected_epoch": 12,
+      "stopped_early": true,
+      "train_seconds": 1267.3116703999985,
+      "inference_ms_per_image": 0.4098073407946855,
+      "peak_process_rss_bytes": 5215264768,
+      "checkpoint": "results/models/06_sequence/cells_bf06ece96cf8/gru_seed42.pt",
+      "checkpoint_sha256": "7f8b821fbbaa0a230f8bd6f82073e9d6cd1f9e62726e9cbd889a42a562b20d8b",
+      "train_loss": 0.8112376932197134,
+      "train_accuracy": 0.7321407310394095,
+      "train_macro_f1": 0.5849360885735456,
+      "validation_loss": 1.0601611561753608,
+      "validation_accuracy": 0.6729283240074607,
+      "validation_macro_f1": 0.4910731517009968,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6552767150302694,
+        0.6917096519704811
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.4538982392062472,
+        0.515760878853662
+      ]
+    },
+    {
+      "variant": "gru",
+      "seed": 123,
+      "cell": "gru",
+      "readout": "last",
+      "orientation": "columns",
+      "parameters": 126615,
+      "approx_flops_per_image": 15734528,
+      "epochs_run": 19,
+      "selected_epoch": 18,
+      "stopped_early": true,
+      "train_seconds": 1502.0056793999975,
+      "inference_ms_per_image": 0.4221582600587162,
+      "peak_process_rss_bytes": 5214404608,
+      "checkpoint": "results/models/06_sequence/cells_bf06ece96cf8/gru_seed123.pt",
+      "checkpoint_sha256": "0a42a243e883b42a9f4d6f38c1931ba778096fc9b160a54bda760cf3eae0ecca",
+      "train_loss": 0.6683921705279865,
+      "train_accuracy": 0.7785450648886773,
+      "train_macro_f1": 0.6615883304997918,
+      "validation_loss": 1.0849027474213053,
+      "validation_accuracy": 0.6762589928057554,
+      "validation_macro_f1": 0.49679183517303116,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6589991943311745,
+        0.6927011937006196
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.4601692493636665,
+        0.5207628014088371
+      ]
+    },
+    {
+      "variant": "gru",
+      "seed": 2026,
+      "cell": "gru",
+      "readout": "last",
+      "orientation": "columns",
+      "parameters": 126615,
+      "approx_flops_per_image": 15734528,
+      "epochs_run": 17,
+      "selected_epoch": 16,
+      "stopped_early": true,
+      "train_seconds": 1271.3452449999895,
+      "inference_ms_per_image": 0.41091578736989814,
+      "peak_process_rss_bytes": 5115588608,
+      "checkpoint": "results/models/06_sequence/cells_bf06ece96cf8/gru_seed2026.pt",
+      "checkpoint_sha256": "0b84f23c06b817c8dd07cf2370066f5f302d764692e4c7aa672e193ef1fbe8b4",
+      "train_loss": 0.7134067757610253,
+      "train_accuracy": 0.7610727467555661,
+      "train_macro_f1": 0.6327108186422934,
+      "validation_loss": 1.078136871822224,
+      "validation_accuracy": 0.6636024513722355,
+      "validation_macro_f1": 0.4787258247049823,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.646037493304125,
+        0.6812549031646303
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.44420345660786964,
+        0.5032021159137184
+      ]
+    }
+  ],
+  "artifacts_sha256": {
+    "all_runs.csv": "80487de663f1bb7620e8287fb2fcb1e1e78e8b051b48607a75b20bf42c2dbd15",
+    "cost_feasibility.json": "1b3abc4f972063720613c54bff291a7dbcb7f1bde1cce14f13badeb0e34a49a8",
+    "design.json": "5e50d9c4b69d095cd05d9bc4ee8105515ca9cfc5099b4b1f9c99ca4d1af0e4b1",
+    "gru_seed123_history.csv": "a64d32d847011fcf172c44a17f96e41643f8252507f0b2b8904ebb1a6612284a",
+    "gru_seed123_metrics.json": "f0b8512d7d7661739ea62511421bc0f414a737fb23560b8ef8537cc92c1ffc99",
+    "gru_seed123_per_class.json": "4fa1b5da79f697e74cf4a1ba445072cb52e59f06e277ea459efa881407f9cdd0",
+    "gru_seed123_predictions.csv.gz": "1a73122e899e2287e63661217e285adb631b7c4ba2a08b17a37283356b467a6b",
+    "gru_seed2026_history.csv": "eb8c484884dfbb604f49300069cee2c4ae16785265d4fee02a931a8c5d14c805",
+    "gru_seed2026_metrics.json": "69ba9273bc60da32842c82bc22a888c6e5c0c8d207f3996c8a02c881cb35a9a3",
+    "gru_seed2026_per_class.json": "7a9ea1d3c0dc9546faa23d49d8c6ab659671278c4dcc1654d92f56517fdd62f7",
+    "gru_seed2026_predictions.csv.gz": "de4ad3d278d59b3270e70d8825f4548ee7d45da8f99d421a628ccace55dc3e35",
+    "gru_seed42_history.csv": "63a17924e36865023b59fecdaee117f1b273fb9596369194c44fd307b7b14d99",
+    "gru_seed42_metrics.json": "15a09046287a3ee97e6ea65a68e706060106c731e1a2e5e6b561cf5a7cba5c2e",
+    "gru_seed42_per_class.json": "5fa4227cfb4220d3e9d5439eb94413ad985b0cf8fd9da338f7dbb0a093a6f257",
+    "gru_seed42_predictions.csv.gz": "7658df985a912808f6fadadff50feea752ab8eef344d36394d10bb494beba730",
+    "lstm_seed123_history.csv": "d610fdd8318756b7614979ce1aa0387e560b840a86c8a1d884a408ce871b3a75",
+    "lstm_seed123_metrics.json": "7f15f0510901e6f508134ac128cb202cf97d6da255f09391b3557084da8f473b",
+    "lstm_seed123_per_class.json": "dec1e143ae388c1fbd1fff76c8705d255f8c02c65ee5b13d21102e1fe809284a",
+    "lstm_seed123_predictions.csv.gz": "89d45ca68754699135e768e6138d96f8174a1f3dd37751d2d43d08818e81e1e0",
+    "lstm_seed2026_history.csv": "e089a2977c7937c09436c808cb3c717012ceddd35fd0b88333d57f86b23354c3",
+    "lstm_seed2026_metrics.json": "ab087a31f2a340e9ce71487a2118044e3ac021d56280a1ddf49fc19e65430b81",
+    "lstm_seed2026_per_class.json": "245d9657be900e7a13dd494992f3cb8c4854b3943fe508315136bcb2b6312616",
+    "lstm_seed2026_predictions.csv.gz": "513020af0807335c5bf6287ab4abca5996a50f5063f70af8c98a6f91bb23b95f",
+    "lstm_seed42_history.csv": "cb11e49f19755afc1fecc7fe4544422ba1be544534037f0c4d19e8fcfa2c0f54",
+    "lstm_seed42_metrics.json": "853f0105700408220c9a25b241eafeb42049b9da0db6ba28727debc4e955fc1e",
+    "lstm_seed42_per_class.json": "8cbfd08591fd199dd9096f431e36ff8b1d546abf3ef8c82b099f4940d509c64e",
+    "lstm_seed42_predictions.csv.gz": "79e6fcbfb7386abcd3e087dd9104fed970accb7691b1f0f3705f635034615d9b",
+    "rnn_seed123_history.csv": "41930b2192974c4be68dfa7a46845c50a7c504c3ef1b7882a1c4c791ec32d303",
+    "rnn_seed123_metrics.json": "b02d2a359e3bbc8cfdfdc77733646da866e231903affeb7c5b96f6b20fe9bc33",
+    "rnn_seed123_per_class.json": "4e3543fd1b3517edcab0993ed86146c05a1a4dffef4a4d5bdeeb67ace1e65715",
+    "rnn_seed123_predictions.csv.gz": "0683acc4a629fce1a572b86e000a58af9452839427ac9b5b0e0b50938fdd766b",
+    "rnn_seed2026_history.csv": "84ded1a20ad60331b4acb2ea8b37ba7663b9ffe351ca8b791cd667a9e5f0c89a",
+    "rnn_seed2026_metrics.json": "eb2a349c7c5170567968898253900fcfc218b1c53b8f2219582be85bb816e72d",
+    "rnn_seed2026_per_class.json": "4e3543fd1b3517edcab0993ed86146c05a1a4dffef4a4d5bdeeb67ace1e65715",
+    "rnn_seed2026_predictions.csv.gz": "7cd686671cc2a719f9ddb5540151bad50731f3ee7645f1139fef39f6e6d6f93c",
+    "rnn_seed42_history.csv": "8ebf102d40d18f2ca5cd69ddd85cef945869b90a1d9969ababbb41fa139267ce",
+    "rnn_seed42_metrics.json": "991597d4f84e0563641d9ecf1d5359efed225465e1df170ccc44d9cb9f3dd786",
+    "rnn_seed42_per_class.json": "d97fd8855fd598d73ba343ff0ec0f8be516a91655bea8f3859f1b77e66d9e5b0",
+    "rnn_seed42_predictions.csv.gz": "e56e8d3d4c7e34d5cf3df4b00f85e66a2d3c83c8d5bb5ef902baa10707b51980"
+  }
+}

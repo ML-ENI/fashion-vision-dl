@@ -1,0 +1,31 @@
+{
+  "variant": "gru",
+  "seed": 42,
+  "cell": "gru",
+  "readout": "last",
+  "orientation": "columns",
+  "parameters": 126615,
+  "approx_flops_per_image": 15734528,
+  "epochs_run": 17,
+  "selected_epoch": 12,
+  "stopped_early": true,
+  "train_seconds": 1267.3116703999985,
+  "inference_ms_per_image": 0.4098073407946855,
+  "peak_process_rss_bytes": 5215264768,
+  "checkpoint": "results/models/06_sequence/cells_bf06ece96cf8/gru_seed42.pt",
+  "checkpoint_sha256": "7f8b821fbbaa0a230f8bd6f82073e9d6cd1f9e62726e9cbd889a42a562b20d8b",
+  "train_loss": 0.8112376932197134,
+  "train_accuracy": 0.7321407310394095,
+  "train_macro_f1": 0.5849360885735456,
+  "validation_loss": 1.0601611561753608,
+  "validation_accuracy": 0.6729283240074607,
+  "validation_macro_f1": 0.4910731517009968,
+  "validation_group_bootstrap_ci95_accuracy": [
+    0.6552767150302694,
+    0.6917096519704811
+  ],
+  "validation_group_bootstrap_ci95_macro_f1": [
+    0.4538982392062472,
+    0.515760878853662
+  ]
+}

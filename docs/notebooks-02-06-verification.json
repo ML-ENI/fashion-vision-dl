@@ -1,0 +1,78 @@
+{
+  "verified_date": "2026-11-28",
+  "method": "saved files and hashes only; no training or notebook execution",
+  "dataset_run": "20261127T174324-743e24ed",
+  "manifest_sha256": "063ad49bf980411be6258c1e08ed4393edea70d82b10e5611d3c7e4884b2af19",
+  "images": 48344,
+  "classes": 23,
+  "split_counts": {
+    "train": 33596,
+    "validation": 7506,
+    "test": 7242
+  },
+  "notebooks": {
+    "02_data_preparation.ipynb": {
+      "code_cells": 14,
+      "errors": 0,
+      "cells_with_count": 14,
+      "initial_cell_saved_outputs_without_count": false
+    },
+    "03_eda_images.ipynb": {
+      "code_cells": 7,
+      "errors": 0,
+      "cells_with_count": 7,
+      "initial_cell_saved_outputs_without_count": false
+    },
+    "04_dense_mlp.ipynb": {
+      "code_cells": 18,
+      "errors": 0,
+      "cells_with_count": 18,
+      "initial_cell_saved_outputs_without_count": false
+    },
+    "05_cnn.ipynb": {
+      "code_cells": 12,
+      "errors": 0,
+      "cells_with_count": 11,
+      "initial_cell_saved_outputs_without_count": true
+    },
+    "06_rnn_lstm.ipynb": {
+      "code_cells": 12,
+      "errors": 0,
+      "cells_with_count": 11,
+      "initial_cell_saved_outputs_without_count": true
+    }
+  },
+  "experiments": [
+    {
+      "folder": "04_dense/runs/fb0d892985805654",
+      "fits": 6,
+      "artifact_hashes_verified": 27
+    },
+    {
+      "folder": "05_cnn/runs/h1_5496c3ae23a3",
+      "fits": 3,
+      "artifact_hashes_verified": 15
+    },
+    {
+      "folder": "05_cnn/runs/batchnorm_98c100ca4d9f",
+      "fits": 3,
+      "artifact_hashes_verified": 15
+    },
+    {
+      "folder": "06_sequence/runs/cells_bf06ece96cf8",
+      "fits": 9,
+      "artifact_hashes_verified": 39
+    },
+    {
+      "folder": "06_sequence/runs/attention_ecc3bbfa1d5d",
+      "fits": 3,
+      "artifact_hashes_verified": 15
+    },
+    {
+      "folder": "06_sequence/runs/rows_0377d6ecad1d",
+      "fits": 3,
+      "artifact_hashes_verified": 15
+    }
+  ],
+  "07": "published as unexecuted by explicit user exception"
+}

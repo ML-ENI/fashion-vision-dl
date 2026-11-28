@@ -92,6 +92,10 @@
    "enabled": true,
    "recipe": "border-foreground-rgb64-bicubic-cutoff078-band4-v1",
    "threshold": 0.4
-  }
+  },
+  "excluded_classes": [
+   "Costumes",
+   "Tailored Waistcoat"
+  ]
  }
 }

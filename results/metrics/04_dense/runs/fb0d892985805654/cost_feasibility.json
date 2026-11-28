@@ -1,0 +1,13 @@
+{
+  "dataset_run": "20261127T174324-743e24ed",
+  "train_images": 33596,
+  "validation_images": 7506,
+  "pilot_epoch_seconds": 11.196056200002204,
+  "peak_process_rss_bytes": 3008200704,
+  "conservative_six_fit_upper_seconds": 2519.112645000496,
+  "budget_seconds": 5400,
+  "fits_budget": true,
+  "sampling_applied": false,
+  "decision": "keep_all_eligible_images",
+  "note": "Pilot weights discarded; no pilot prediction or metric used for selection. Includes evaluation time; preprocessing separate."
+}

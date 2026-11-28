@@ -1,0 +1,274 @@
+{
+  "status": "completed",
+  "phase": "batchnorm",
+  "experiment_id": "batchnorm_98c100ca4d9f",
+  "dataset_run": "20261127T174324-743e24ed",
+  "config": {
+    "version": "1.0.0",
+    "frozen_before_training": "2026-11-26",
+    "purpose": "H1: small CNN trained from scratch versus the Dense baseline of 04, same photos and seeds, with a shorter epoch limit for CNN",
+    "architecture": {
+      "image_size": 64,
+      "channels": 3,
+      "conv_channels": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "kernel_size": 3,
+      "padding": 1,
+      "pooling": "max 2x2 after every convolution",
+      "hidden_dims": [
+        400
+      ],
+      "activation": "ReLU",
+      "classes": 23
+    },
+    "parameter_matching": {
+      "reference": "Dense baseline of 04 (986537 trainable parameters with 25 classes)",
+      "tolerance": 0.1,
+      "note": "Parameters are matched, operations are not: the CNN performs many more multiply-adds per image. Both are reported."
+    },
+    "training": {
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "max_epochs": 10,
+      "patience": 5,
+      "batch_size": 32,
+      "optimizer": "Adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "class_weights": false,
+      "augmentation": false,
+      "threads": 4,
+      "device": "cpu",
+      "deterministic": true
+    },
+    "phases": {
+      "h1": {
+        "question": "Does spatial weight sharing help? CNN without BatchNorm versus Dense without dropout",
+        "variants": [
+          {
+            "name": "cnn",
+            "batchnorm": false
+          }
+        ],
+        "max_total_training_seconds": 6600
+      },
+      "batchnorm": {
+        "question": "Does BatchNorm help the same CNN? Only BatchNorm changes",
+        "variants": [
+          {
+            "name": "cnn_batchnorm",
+            "batchnorm": true
+          }
+        ],
+        "max_total_training_seconds": 6600,
+        "requires": "h1"
+      }
+    },
+    "phase_order": "h1 first; batchnorm only after h1 results are saved",
+    "normalization": "same RGB64 per-channel train moments as 04 (shared cache)",
+    "checkpoint": "maximum validation macro-F1; first epoch wins ties",
+    "early_stopping": "stop after 5 successive epochs without validation loss decreasing; different from checkpoint selection",
+    "primary_analysis": "all three seeds; paired by seed with the Dense baseline of 04; no selection of best seed",
+    "illustration_seed": 42,
+    "bootstrap": {
+      "unit": "group_id",
+      "draws": 300,
+      "seed": 42
+    },
+    "test_policy": "do not load or evaluate test images in this notebook",
+    "cost_feasibility": {
+      "pilot_seed": 901,
+      "safety_factor": 1.25,
+      "decision": "Measure one real epoch per phase. Train only if the conservative estimate for three seeds fits the phase budget; otherwise stop for an explicit amendment. Never cap photos automatically.",
+      "amendment": "Before CNN training, the H1 CPU pilot measured 166.7 seconds per epoch. Both CNN phases use at most 10 epochs per seed and a 110-minute pilot budget per phase. The Dense reference keeps its 30-epoch limit."
+    },
+    "scope_limits": [
+      "no width, depth, kernel or optimizer search",
+      "augmentation (H2) and class weights (H4) are studied in 09",
+      "validation is used for stopping and selection, so these are not final unbiased estimates",
+      "evaluation describes the selected garment types after quality controls, not the whole catalogue"
+    ]
+  },
+  "identity": {
+    "phase": "batchnorm",
+    "manifest_sha256": "063ad49bf980411be6258c1e08ed4393edea70d82b10e5611d3c7e4884b2af19",
+    "sources": {
+      "config/cnn_baseline_v1.json": "f394715c574b04a8926336f597d33a383089fc6fb15584b1b1d5b30ecdf5088e",
+      "config/experimental_protocol_v1.json": "3bfb0dd8ac1c760543742e0a7eadd6c4321f31d720420fcdb043173bb8acff53",
+      "src/models/cnn.py": "91fed592661fdbc32910dc05c0c83683c77998d47eee0c5c8e76b16a70a02d9c",
+      "src/training/cnn_experiment.py": "2936cc2771e9cd5f90ab443015d76a158f6d5dd09814af5844d56fda6df94167",
+      "src/training/phased_experiment.py": "b2a86a93d5fe3985ac2888627dd78ec64e94a910127e338a816a5429e9e63567",
+      "src/training/dense_experiment.py": "a8dd059fb11c373a4e1d9342ab7f1762e98a55355a6e108e8f81ca8fdcb5c102"
+    },
+    "versions": {
+      "torch": "2.7.1+cpu",
+      "numpy": "2.1.3",
+      "pandas": "2.2.3",
+      "Pillow": "11.0.0",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel"
+  },
+  "normalization": {
+    "mean": [
+      0.8253277294462379,
+      0.8100232810216523,
+      0.8068842628941927
+    ],
+    "std": [
+      0.26548410247755094,
+      0.2779281681851216,
+      0.27598308554985895
+    ],
+    "image_size": 64,
+    "partition": "train",
+    "pixels_per_channel": 137609216,
+    "method": "population pixel moments after RGB64 Lanczos resize"
+  },
+  "hardware": {
+    "device": "cpu",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "physical_cores": 6,
+    "threads_used": 4,
+    "ram_total_bytes": 16938582016
+  },
+  "test_images_opened": 0,
+  "test_predictions_generated": 0,
+  "cost_feasibility": {
+    "phase": "batchnorm",
+    "dataset_run": "20261127T174324-743e24ed",
+    "train_images": 33596,
+    "validation_images": 7506,
+    "pilot_epoch_seconds": 140.66916999999376,
+    "pilot_epoch_seconds_by_variant": {
+      "cnn_batchnorm": 140.66916999999376
+    },
+    "peak_process_rss_bytes": 3407716352,
+    "fits": 3,
+    "conservative_upper_seconds": 5275.093874999766,
+    "budget_seconds": 6600,
+    "fits_budget": true,
+    "sampling_applied": false,
+    "decision": "keep_all_eligible_images",
+    "note": "Pilot weights discarded; no pilot metric used. Includes train and validation evaluation; preprocessing separate."
+  },
+  "cost_notes": {
+    "train_seconds": "all epochs, including train and validation evaluation; excludes resize",
+    "FLOPs": "2 per multiply-add in convolutions, recurrent cells and linear layers; excludes bias, activations, pooling, normalization and softmax"
+  },
+  "runs": [
+    {
+      "variant": "cnn_batchnorm",
+      "seed": 42,
+      "batchnorm": true,
+      "parameters": 926743,
+      "approx_flops_per_image": 33507296,
+      "epochs_run": 10,
+      "selected_epoch": 8,
+      "stopped_early": false,
+      "train_seconds": 1348.5467007999978,
+      "inference_ms_per_image": 1.020769397814844,
+      "peak_process_rss_bytes": 3412541440,
+      "checkpoint": "results/models/05_cnn/batchnorm_98c100ca4d9f/cnn_batchnorm_seed42.pt",
+      "checkpoint_sha256": "723b4bcc57f99043a79ed1b57a8a6d6cfb82eb6df6d1ba7cc5c8008d647c6ae2",
+      "train_loss": 0.3828891979905023,
+      "train_accuracy": 0.872871770448863,
+      "train_macro_f1": 0.7948360439086882,
+      "validation_loss": 0.7935688159575692,
+      "validation_accuracy": 0.7454036770583533,
+      "validation_macro_f1": 0.6070682320542757,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.7281695657669098,
+        0.7620880086627928
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.5714197231959718,
+        0.6324239719643341
+      ]
+    },
+    {
+      "variant": "cnn_batchnorm",
+      "seed": 123,
+      "batchnorm": true,
+      "parameters": 926743,
+      "approx_flops_per_image": 33507296,
+      "epochs_run": 10,
+      "selected_epoch": 10,
+      "stopped_early": false,
+      "train_seconds": 1358.572384500003,
+      "inference_ms_per_image": 1.007770050626916,
+      "peak_process_rss_bytes": 3413786624,
+      "checkpoint": "results/models/05_cnn/batchnorm_98c100ca4d9f/cnn_batchnorm_seed123.pt",
+      "checkpoint_sha256": "0776f4a2e29b865b7a6bd1dc2240e4745d6d417753fc4d19803204377d103329",
+      "train_loss": 0.2214805794406759,
+      "train_accuracy": 0.9225205381593047,
+      "train_macro_f1": 0.8654256952362983,
+      "validation_loss": 0.9285581601863538,
+      "validation_accuracy": 0.760724753530509,
+      "validation_macro_f1": 0.6172485983983892,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.7454485424803299,
+        0.7772707321374377
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.5783345471597942,
+        0.6384573766918595
+      ]
+    },
+    {
+      "variant": "cnn_batchnorm",
+      "seed": 2026,
+      "batchnorm": true,
+      "parameters": 926743,
+      "approx_flops_per_image": 33507296,
+      "epochs_run": 10,
+      "selected_epoch": 9,
+      "stopped_early": false,
+      "train_seconds": 1337.2115136999928,
+      "inference_ms_per_image": 1.0423348521178755,
+      "peak_process_rss_bytes": 3414204416,
+      "checkpoint": "results/models/05_cnn/batchnorm_98c100ca4d9f/cnn_batchnorm_seed2026.pt",
+      "checkpoint_sha256": "3f35549d08a33130790ae44cee80e1ff4e2a10e32b44611011d48965d2a7b992",
+      "train_loss": 0.278553427732946,
+      "train_accuracy": 0.906625788784379,
+      "train_macro_f1": 0.8526768976523276,
+      "validation_loss": 0.7929053131958468,
+      "validation_accuracy": 0.7601918465227818,
+      "validation_macro_f1": 0.6347703322982325,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.7429080190709054,
+        0.7745044521607064
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.5880753415084998,
+        0.6596416427972425
+      ]
+    }
+  ],
+  "artifacts_sha256": {
+    "all_runs.csv": "0973a057dc2d829a04f0e8b7122b06534cb662f491d99c3c5dc770175cd6702b",
+    "cnn_batchnorm_seed123_history.csv": "0cdecfc61cdcdbb67c00f9d118811df01c3f268f150218e92fb41fbabfe872bd",
+    "cnn_batchnorm_seed123_metrics.json": "df1d7f55484bbef381d6aea70f98f48b6625849ecc36106ec6e7aedef0e08af6",
+    "cnn_batchnorm_seed123_per_class.json": "daa5e41e1a9f2059bba1fac0ca1fdc4bcdffe6f567cf3982c3f89e04733f61ba",
+    "cnn_batchnorm_seed123_predictions.csv.gz": "03ce1f6fa6738e7adb7426de2a413dc21f896d41770817bce1747d45ea6a87a1",
+    "cnn_batchnorm_seed2026_history.csv": "e053954bacf6c1f90b494c2681cc7107ee56e404c1788e4d8e7d8229f6f0358d",
+    "cnn_batchnorm_seed2026_metrics.json": "cabbf7f186df8aa0756e128befde45ea17e2ea1df463bc2ddda0fb38f49f468f",
+    "cnn_batchnorm_seed2026_per_class.json": "f894ae1adabe48ad5295ad2a88d819592d394cd21f50842064d65dbc28f232f4",
+    "cnn_batchnorm_seed2026_predictions.csv.gz": "63e9530f0127c0f1a021140c0327830133bb220fe7287e36e2547623d77ea2ed",
+    "cnn_batchnorm_seed42_history.csv": "c343c79144877614315e6c2f2b4c1b3da6c222553f1fc10c1975ab4258a16da8",
+    "cnn_batchnorm_seed42_metrics.json": "4e7f2f19e37d91d42fc8fa4a2b446bc7de0fa2c1e97a8e1fc107fcb7e94ecdb9",
+    "cnn_batchnorm_seed42_per_class.json": "b1fb4a933bb592a929f055d8486be34334c9eee8546eec3b4e98aeb1dac4df79",
+    "cnn_batchnorm_seed42_predictions.csv.gz": "b1ff04939f9dfb6354eac9c43e43dd849e2124853b0137852dd9cbe2ee784b90",
+    "cost_feasibility.json": "073f2e921c04b135c375ea3d0d58a9adedd8e2017f5b5ae19d544de7d420a0b7",
+    "design.json": "af4698f700deb6ecc717d67c3ebd1fc6158e364bf78d0dfe3ad0507e126d8efb"
+  }
+}

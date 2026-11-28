@@ -235,6 +235,13 @@ def finalize_saved_analysis(context, excluded_article_ids=()):
                         frame.zoom_border_score.gt(geometry_policy['threshold']))
             frame.loc[rejected, 'split'] = 'excluded'
             frame.loc[rejected, 'reason'] = 'geometric_partial_frame'
+        excluded_classes = policy.get('excluded_classes', [])
+        unknown_classes = set(excluded_classes) - set(config['include_classes'])
+        if unknown_classes:
+            raise ValueError(f'Clases excluidas ajenas al alcance: {sorted(unknown_classes)}')
+        class_selection = frame.label.isin(excluded_classes) & frame.split.isin(SPLITS)
+        frame.loc[class_selection, 'split'] = 'excluded'
+        frame.loc[class_selection, 'reason'] = 'excluded_class_evaluation_support'
         active = frame.loc[frame.split.isin(SPLITS)]
         labels = {name: i for i, name in enumerate(sorted(active.label.unique()))}
         if not labels:
@@ -269,7 +276,8 @@ def finalize_saved_analysis(context, excluded_article_ids=()):
     if policy:
         summary['saved_selection'] = {
             'policy': policy,
-            'removed_empty_classes': sorted(set(context['manifest'].loc[context['manifest'].assigned_split.isin(SPLITS), 'label']) - set(labels)),
+            'explicitly_excluded_classes': policy.get('excluded_classes', []),
+            'removed_empty_classes': sorted(set(context['manifest'].loc[context['manifest'].assigned_split.isin(SPLITS), 'label']) - set(labels) - set(policy.get('excluded_classes', []))),
             'missing_classes_by_split': {split: sorted(set(labels) - set(selected.loc[selected.split.eq(split), 'label'])) for split in SPLITS},
             'interpretation': 'Selection from saved scores and explicit policy; automatic decisions are not verified zoom ground truth. No new CLIP inference.',
         }
