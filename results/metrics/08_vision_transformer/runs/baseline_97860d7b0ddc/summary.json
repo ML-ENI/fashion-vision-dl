@@ -1,0 +1,233 @@
+{
+  "status": "completed",
+  "phase": "baseline",
+  "experiment_id": "baseline_97860d7b0ddc",
+  "dataset_run": "20261125T152902-c912cdcc",
+  "config": {
+    "version": "1.0.0",
+    "architecture": {
+      "image_size": 64,
+      "patch_size": 8,
+      "dimension": 32,
+      "heads": 4,
+      "feedforward": 64,
+      "classes": 25
+    },
+    "training": {
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "max_epochs": 30,
+      "patience": 5,
+      "batch_size": 32,
+      "optimizer": "Adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0,
+      "class_weights": false,
+      "augmentation": false,
+      "threads": 4,
+      "device": "cpu"
+    },
+    "phases": {
+      "baseline": {
+        "variants": [
+          {
+            "name": "mini_vit"
+          }
+        ],
+        "max_total_training_seconds": 10800
+      }
+    },
+    "cost_feasibility": {
+      "pilot_seed": 901,
+      "safety_factor": 1.25
+    },
+    "bootstrap": {
+      "unit": "group_id",
+      "draws": 300,
+      "seed": 42
+    },
+    "illustration": {
+      "seed": 42,
+      "validation_images": 3
+    },
+    "normalization": "RGB64 per-channel train moments, shared with 04",
+    "selection": "maximum validation macro-F1, first epoch wins ties; early stop on validation loss",
+    "test_policy": "reserve test images and predictions for the final evaluation"
+  },
+  "identity": {
+    "phase": "baseline",
+    "manifest_sha256": "004ec4f4bd064deceee286d1699eea3c4a5131ef8fd4ef299bb2e2ca6014df84",
+    "sources": {
+      "config/vision_transformer_v1.json": "6513e7596f8847a578cce19769e6964703ed578640a39ac11eb1bfc826e4bf5c",
+      "config/experimental_protocol_v1.json": "d21b17cd9d27c398d188b087dc0039b2fd8df2221922da53ee4076a5a48a5e03",
+      "config/dense_baseline_v1.json": "bc909ed09536f3a9cf3c31367bd312e17efe69e57335ccb1a6570bf805e34cd2",
+      "src/models/vision_transformer.py": "605499124d8be5aa9e306c35e1a701cabc0e049b74023d880924b66da5a2ae0a",
+      "src/training/vision_transformer_experiment.py": "7d44a67d795a01d786ec41ba5d15f4c1ac8548c035a87b4c967252d13a7badd7",
+      "src/training/phased_experiment.py": "34df0f49b07eff391b35766f407dcff331ea1aea9ebfa5570e48231475184f7c",
+      "src/training/dense_experiment.py": "a8dd059fb11c373a4e1d9342ab7f1762e98a55355a6e108e8f81ca8fdcb5c102"
+    },
+    "versions": {
+      "torch": "2.15.0",
+      "numpy": "2.5.4",
+      "pandas": "2.3.3",
+      "Pillow": "12.3.0",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel"
+  },
+  "normalization": {
+    "mean": [
+      0.8252736487645056,
+      0.8099776406444388,
+      0.8068432059080346
+    ],
+    "std": [
+      0.26553521684979864,
+      0.2779671728494687,
+      0.2760147938782062
+    ],
+    "image_size": 64,
+    "partition": "train",
+    "pixels_per_channel": 137699328,
+    "method": "population pixel moments after RGB64 Lanczos resize"
+  },
+  "hardware": {
+    "device": "cpu",
+    "processor": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "physical_cores": 16,
+    "threads_used": 4,
+    "ram_total_bytes": 16497897472
+  },
+  "test_images_opened": 0,
+  "test_predictions_generated": 0,
+  "cost_feasibility": {
+    "phase": "baseline",
+    "dataset_run": "20261125T152902-c912cdcc",
+    "train_images": 33618,
+    "validation_images": 7515,
+    "pilot_epoch_seconds": 21.40083149995189,
+    "pilot_epoch_seconds_by_variant": {
+      "mini_vit": 21.40083149995189
+    },
+    "peak_process_rss_bytes": 2862698496,
+    "fits": 3,
+    "conservative_upper_seconds": 2407.593543744588,
+    "budget_seconds": 10800,
+    "fits_budget": true,
+    "sampling_applied": false,
+    "decision": "keep_all_eligible_images",
+    "note": "Pilot weights discarded; no pilot metric used. Includes train and validation evaluation; preprocessing separate."
+  },
+  "cost_notes": {
+    "train_seconds": "all epochs, including train and validation evaluation; excludes resize",
+    "FLOPs": "2 per multiply-add in convolutions, recurrent cells and linear layers; excludes bias, activations, pooling, normalization and softmax"
+  },
+  "runs": [
+    {
+      "variant": "mini_vit",
+      "seed": 42,
+      "parameters": 17721,
+      "approx_flops_per_image": 2393792,
+      "epochs_run": 30,
+      "selected_epoch": 27,
+      "stopped_early": false,
+      "train_seconds": 461.63850899995305,
+      "inference_ms_per_image": 0.09434739853046631,
+      "peak_process_rss_bytes": 2866216960,
+      "checkpoint": "results/models/08_vision_transformer/baseline_97860d7b0ddc/mini_vit_seed42.pt",
+      "checkpoint_sha256": "1f199ecb83df8af32948bcf38a20d84834d371e477612125ea791006acaf9239",
+      "train_loss": 0.8930054148265172,
+      "train_accuracy": 0.7084002617645309,
+      "train_macro_f1": 0.5140927693948801,
+      "validation_loss": 1.052402357823517,
+      "validation_accuracy": 0.6715901530272788,
+      "validation_macro_f1": 0.44327690187543217,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6535344046932074,
+        0.6885622057813842
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.4089761293766875,
+        0.46718049184059746
+      ]
+    },
+    {
+      "variant": "mini_vit",
+      "seed": 123,
+      "parameters": 17721,
+      "approx_flops_per_image": 2393792,
+      "epochs_run": 18,
+      "selected_epoch": 17,
+      "stopped_early": true,
+      "train_seconds": 337.53066960000433,
+      "inference_ms_per_image": 0.11170220890355681,
+      "peak_process_rss_bytes": 2269618176,
+      "checkpoint": "results/models/08_vision_transformer/baseline_97860d7b0ddc/mini_vit_seed123.pt",
+      "checkpoint_sha256": "73bf14c26fa62da8ae50b0d7f53d686a7c6a493441321f15118d71273594d2ab",
+      "train_loss": 0.9850941926118584,
+      "train_accuracy": 0.6811529537747635,
+      "train_macro_f1": 0.4490664079394728,
+      "validation_loss": 1.1250878515516372,
+      "validation_accuracy": 0.6469727212242182,
+      "validation_macro_f1": 0.40349122320205777,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6263453019311453,
+        0.6663159417222392
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.379915883159838,
+        0.4187718154656648
+      ]
+    },
+    {
+      "variant": "mini_vit",
+      "seed": 2026,
+      "parameters": 17721,
+      "approx_flops_per_image": 2393792,
+      "epochs_run": 18,
+      "selected_epoch": 17,
+      "stopped_early": true,
+      "train_seconds": 341.4078670999734,
+      "inference_ms_per_image": 0.11710974052288159,
+      "peak_process_rss_bytes": 2263646208,
+      "checkpoint": "results/models/08_vision_transformer/baseline_97860d7b0ddc/mini_vit_seed2026.pt",
+      "checkpoint_sha256": "8377a751c59422dc86b59ea69c482a49b55e3f5ed56d3ed309dbf1905f1083c8",
+      "train_loss": 0.9663446014020648,
+      "train_accuracy": 0.6888869058242608,
+      "train_macro_f1": 0.47159374564897577,
+      "validation_loss": 1.1003250040059398,
+      "validation_accuracy": 0.6592149035262808,
+      "validation_macro_f1": 0.4238398501680321,
+      "validation_group_bootstrap_ci95_accuracy": [
+        0.6400834347421873,
+        0.6766392127183772
+      ],
+      "validation_group_bootstrap_ci95_macro_f1": [
+        0.3965381697683532,
+        0.4468245435423026
+      ]
+    }
+  ],
+  "artifacts_sha256": {
+    "all_runs.csv": "10afd053509e8d2c6e7c944420ce105f4b9a2730146f083030a2b02f24f59948",
+    "cost_feasibility.json": "c89dc681319e0ceba7b131b5afcf7edb17a63a94d7ab620417ccbe9ce838f7e1",
+    "design.json": "6d13c9e877f93d03c661dea4c2819da47a1e7716bd1ac3ee5849541b6a800528",
+    "mini_vit_seed123_history.csv": "72f090e32936c4800c37bbc6a67780d02251c15e8a3ac80457d23e0d1692b62e",
+    "mini_vit_seed123_metrics.json": "0a888920e2a68b1246a750785520969165b7bf49d3fa2287600b119c0c6c94e9",
+    "mini_vit_seed123_per_class.json": "d6deec08a9a7e0708a91cf78e7bf77ea1e4bff00a94cd7c659e4326e67e21543",
+    "mini_vit_seed123_predictions.csv.gz": "c1fee82f074175b24513e5538614f99b4e4156dfae4d86aad412c014c606d0ba",
+    "mini_vit_seed2026_history.csv": "af5ef07391fefa1ef03a340aa7da64bd3d8c1f38f60ed731ccc4840376a57416",
+    "mini_vit_seed2026_metrics.json": "6c4ba8cee529140ae8430e278ca8648c69a83528d5d4ee88d7bd37e6fb276137",
+    "mini_vit_seed2026_per_class.json": "bcfeb5415c20019524cf65e3b1c4f72b84d05fddd9bd9efe48084b067e9e1ac4",
+    "mini_vit_seed2026_predictions.csv.gz": "4a8e305d48a6acbb8f9ed16ed5e1fd4e2d75a5edcd8c1b916846e742566019bc",
+    "mini_vit_seed42_history.csv": "16c3f2298c56371f7ddb9c4a764ee0d76ba0a5ab41f2a8da406e9ac61fcde3c7",
+    "mini_vit_seed42_metrics.json": "8772315fe23193ab4dfe510812f58978569c01d51ae6113bdef6f1acffee8b31",
+    "mini_vit_seed42_per_class.json": "509ead1beb953ece1cc940f1550480282d6e79583782a65a3a21cded07196231",
+    "mini_vit_seed42_predictions.csv.gz": "1eddfd2f14ff8ba05f8a065e8ff8134f2bd87e4e2d282e17d8f52502dd82a26e"
+  }
+}

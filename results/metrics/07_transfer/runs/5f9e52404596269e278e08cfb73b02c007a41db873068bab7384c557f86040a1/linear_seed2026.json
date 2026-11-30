@@ -1,0 +1,37 @@
+{
+  "seed": 2026,
+  "best_epoch": 17,
+  "epochs_run": 20,
+  "training_seconds": 23.67259800003376,
+  "trainable_parameters": 51225,
+  "peak_rss_bytes": 694366208,
+  "predictions": "linear_seed2026_predictions.csv.gz",
+  "history": "linear_seed2026_history.csv",
+  "feature_recipe": {
+    "weights_sha256": "156f8c4166a23dc2951ae811e39d76a06269c565932edf647c0187e65cd7aa7c",
+    "dimension": 2048,
+    "preprocessing": {
+      "recipe": "prepared-rgb-full-image-lanczos-imagenet-v1",
+      "image_size": 64,
+      "crop": false,
+      "augmentation": false,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "implementation": "torchvision-resnet50-eval-v1"
+  },
+  "head_validation_ms_per_image": 0.0033982169051627992,
+  "artifacts_sha256": {
+    "linear_seed2026_predictions.csv.gz": "e11f3c2655065e6d53edf99c77a153eccb39ac3a5ce3836c8a406ce7b65e0b09",
+    "linear_seed2026_history.csv": "6d8511a5e14d0fc65541dee02b77c8bc640e999d0e2740ebf0c27695eed39679",
+    "linear_seed2026_head.npz": "23a27c0f99ee3a79897fbbc6e184d6f7f7399ca0cccb5b6ea5a7e61b424d296a"
+  }
+}

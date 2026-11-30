@@ -17,6 +17,15 @@ AUGMENTATION_PROFILES = {
 }
 
 
+def augment_image(image, profile, rng):
+    """Aplica reflejo, brillo y saturación en el orden del lector local."""
+    if rng.random() < profile['horizontal_flip_probability']:
+        image = ImageOps.mirror(image)
+    brightness, colour = profile['brightness'], profile['colour']
+    image = ImageEnhance.Brightness(image).enhance(rng.uniform(1 - brightness, 1 + brightness))
+    return ImageEnhance.Color(image).enhance(rng.uniform(1 - colour, 1 + colour))
+
+
 class LocalImageDataset:
     def __init__(self, split, root=ROOT, run=None, augment=False, normalize=True, image_size=None, seed=42, normalization=None, augmentation_profile='suave'):
         if split not in {"train", "validation", "test"}:
@@ -65,11 +74,7 @@ class LocalImageDataset:
         if image.size != (self.image_size,) * 2:
             image = image.resize((self.image_size,) * 2, Image.Resampling.LANCZOS)
         if self.augment:
-            cfg = self.augmentation_config
-            if self.rng.random() < cfg["horizontal_flip_probability"]:
-                image = ImageOps.mirror(image)
-            image = ImageEnhance.Brightness(image).enhance(self.rng.uniform(1-cfg["brightness"], 1+cfg["brightness"]))
-            image = ImageEnhance.Color(image).enhance(self.rng.uniform(1-cfg["colour"], 1+cfg["colour"]))
+            image = augment_image(image, self.augmentation_config, self.rng)
         array = np.asarray(image, dtype=np.float32).transpose(2, 0, 1) / 255
         if self.normalize:
             array = (array - self.mean) / self.std

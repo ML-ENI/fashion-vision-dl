@@ -45,13 +45,30 @@
     "reason": "Código, configuración, tests y figuras listos: columnas RGB64 (64 × 192), RNN/LSTM/GRU con estado 128, atención sobre la LSTM y lectura por filas, en tres fases. Probado de principio a fin con resultados falsos fuera del repositorio. Falta entrenar la fase cells (ENTRENAR_CELDAS = True) y después attention y rows."
   },
   "07_transfer_learning.ipynb": {
-    "status": "planned"
+    "status": "experiment_completed",
+    "experiment_id": "5f9e52404596269e278e08cfb73b02c007a41db873068bab7384c557f86040a1",
+    "fits": 3,
+    "reason": "Piloto, extracci?n completa y tres semillas ejecutados. Artefactos verificados. El notebook guardado no contiene salidas de celdas. Banderas en False.",
+    "updated_date": "2026-12-01",
+    "dataset_run": "20261125T152902-c912cdcc"
   },
   "08_vision_transformer.ipynb": {
-    "status": "planned"
+    "status": "executed_saved_without_errors",
+    "code_cells": 10,
+    "experiment_id": "baseline_97860d7b0ddc",
+    "fits": 3,
+    "reason": "Diez celdas ejecutadas sin errores y artefactos verificados. Bandera de entrenamiento en False al guardar.",
+    "updated_date": "2026-12-01",
+    "dataset_run": "20261125T152902-c912cdcc"
   },
   "09_ablation_studies.ipynb": {
-    "status": "planned"
+    "status": "executed_saved_without_errors",
+    "code_cells": 7,
+    "experiment_id": "augmentation_9f91b4991773",
+    "fits": 9,
+    "reason": "Siete celdas ejecutadas sin errores, dropout del 04 recuperado y nueve ajustes de aumentos verificados. Bandera de entrenamiento en False al guardar.",
+    "updated_date": "2026-12-01",
+    "dataset_run": "20261125T152902-c912cdcc"
   },
   "10_final_evaluation.ipynb": {
     "status": "planned"

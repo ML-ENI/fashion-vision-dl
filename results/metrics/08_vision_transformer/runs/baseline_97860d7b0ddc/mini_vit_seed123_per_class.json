@@ -1,0 +1,165 @@
+{
+  "Blazer": {
+    "precision": 0.890625,
+    "recall": 0.4014084507042254,
+    "f1-score": 0.5533980582524272,
+    "support": 142.0
+  },
+  "Blouse": {
+    "precision": 0.36900369003690037,
+    "recall": 0.1893939393939394,
+    "f1-score": 0.2503128911138924,
+    "support": 528.0
+  },
+  "Bodysuit": {
+    "precision": 0.46153846153846156,
+    "recall": 0.5,
+    "f1-score": 0.48,
+    "support": 36.0
+  },
+  "Cardigan": {
+    "precision": 0.3939393939393939,
+    "recall": 0.09774436090225563,
+    "f1-score": 0.1566265060240964,
+    "support": 133.0
+  },
+  "Coat": {
+    "precision": 0.7058823529411765,
+    "recall": 0.20689655172413793,
+    "f1-score": 0.32,
+    "support": 58.0
+  },
+  "Costumes": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 0.0
+  },
+  "Dress": {
+    "precision": 0.797609561752988,
+    "recall": 0.865916955017301,
+    "f1-score": 0.830360846121941,
+    "support": 1156.0
+  },
+  "Dungarees": {
+    "precision": 0.6,
+    "recall": 0.15789473684210525,
+    "f1-score": 0.25,
+    "support": 19.0
+  },
+  "Garment Set": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 7.0
+  },
+  "Hoodie": {
+    "precision": 0.6756756756756757,
+    "recall": 0.32894736842105265,
+    "f1-score": 0.4424778761061947,
+    "support": 228.0
+  },
+  "Jacket": {
+    "precision": 0.45507246376811594,
+    "recall": 0.5340136054421769,
+    "f1-score": 0.49139280125195617,
+    "support": 294.0
+  },
+  "Jumpsuit/Playsuit": {
+    "precision": 0.37735849056603776,
+    "recall": 0.273972602739726,
+    "f1-score": 0.31746031746031744,
+    "support": 73.0
+  },
+  "Leggings/Tights": {
+    "precision": 0.4157303370786517,
+    "recall": 0.3894736842105263,
+    "f1-score": 0.40217391304347827,
+    "support": 95.0
+  },
+  "Outdoor Waistcoat": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 10.0
+  },
+  "Outdoor trousers": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 4.0
+  },
+  "Polo shirt": {
+    "precision": 0.4339622641509434,
+    "recall": 0.575,
+    "f1-score": 0.4946236559139785,
+    "support": 40.0
+  },
+  "Shirt": {
+    "precision": 0.5732217573221757,
+    "recall": 0.6765432098765433,
+    "f1-score": 0.6206115515288788,
+    "support": 405.0
+  },
+  "Shorts": {
+    "precision": 0.7280334728033473,
+    "recall": 0.7631578947368421,
+    "f1-score": 0.7451820128479657,
+    "support": 228.0
+  },
+  "Skirt": {
+    "precision": 0.7457142857142857,
+    "recall": 0.7435897435897436,
+    "f1-score": 0.7446504992867332,
+    "support": 351.0
+  },
+  "Sweater": {
+    "precision": 0.5521609538002981,
+    "recall": 0.7639175257731958,
+    "f1-score": 0.6410034602076125,
+    "support": 970.0
+  },
+  "T-shirt": {
+    "precision": 0.6005888125613347,
+    "recall": 0.85,
+    "f1-score": 0.7038527889591719,
+    "support": 720.0
+  },
+  "Tailored Waistcoat": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 9.0
+  },
+  "Top": {
+    "precision": 0.265,
+    "recall": 0.09549549549549549,
+    "f1-score": 0.1403973509933775,
+    "support": 555.0
+  },
+  "Trousers": {
+    "precision": 0.8775153105861767,
+    "recall": 0.8923487544483986,
+    "f1-score": 0.8848698720776357,
+    "support": 1124.0
+  },
+  "Vest top": {
+    "precision": 0.5588235294117647,
+    "recall": 0.6909090909090909,
+    "f1-score": 0.6178861788617886,
+    "support": 330.0
+  },
+  "accuracy": 0.6469727212242182,
+  "macro avg": {
+    "precision": 0.4590982325459091,
+    "recall": 0.3998649588090703,
+    "f1-score": 0.40349122320205777,
+    "support": 7515.0
+  },
+  "weighted avg": {
+    "precision": 0.6231086433590305,
+    "recall": 0.6469727212242182,
+    "f1-score": 0.6182531306333824,
+    "support": 7515.0
+  }
+}

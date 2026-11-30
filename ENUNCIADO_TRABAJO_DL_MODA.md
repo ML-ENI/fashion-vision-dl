@@ -64,7 +64,7 @@ las salidas del planteamiento anterior; no se presentan dos propuestas paralelas
 |---|---|---|
 | CNN y baseline Dense | 04–05: curvas, contraste controlado y errores | Dense pendiente de reejecución; CNN pendiente |
 | LSTM, GRU y RNN + atención | 06: mismo encoder recurrente con pooling frente a atención | Pendiente |
-| Self-attention y Transformer | 08: ejemplo Q/K/V y mini-ViT; máscara causal en 12 si se amplía | Pendiente |
+| Self-attention y Transformer | 08: ejemplo Q/K/V y mini-ViT; máscara causal en 12 si se amplía | Implementado, pendiente de ejecución |
 | Preentrenamiento autosupervisado | 07: encoder congelado y adaptación pequeña, con objetivo documentado | Pendiente |
 | Zero-shot y conexión entre estrategias | 11: CLIP, prompts fijados con validation y diagrama | Pendiente |
 | Generación autorregresiva básica | 12: siguiente carácter/token y muestreo secuencial | Pendiente |
@@ -89,8 +89,8 @@ por clase, matriz de confusión) y curvas de aprendizaje.
 | Convolutional Layers | `05_cnn.ipynb` | CNN desde cero, BatchNorm, bloques residuales, feature maps |
 | Recurrent Neural Networks | `06_rnn_lstm.ipynb` | Imagen como secuencia: RNN, LSTM, GRU y RNN + atención |
 | Transfer Learning | `07_transfer_learning.ipynb` | Transferencia y fine-tuning; incluir un encoder autosupervisado |
-| Transformers | `08_vision_transformer.ipynb` | Mini-ViT desde cero y ViT preentrenado, mapas de atención |
-| Experimentos propios | `09_ablation_studies.ipynb` | Ablaciones con varias semillas |
+| Transformers | `08_vision_transformer.ipynb` | Mini-ViT desde cero, mapas de atención y ViT preentrenado opcional |
+| Experimentos propios | `09_ablation_studies.ipynb` | Dropout reutilizado del 04 y aumentos en Dense RGB64 con tres semillas, pendiente de ejecución |
 | Evaluación final | `10_final_evaluation.ipynb` | Evaluación única en test, comparación e interpretabilidad |
 | Estrategias de aprendizaje | `11_clip_zero_shot.ipynb` | CLIP zero-shot, linear probe y relación entre estrategias |
 | Modelos generativos | `12_generative_models.ipynb` | Generador autorregresivo pequeño; autoencoder/VAE opcionales |
@@ -99,7 +99,7 @@ Los notebooks están en `notebooks/` con numeración fija. 01–04 tienen ejecuc
 guardada y revisada sin errores. El 03 y el 04 usan la publicación filtrada
 `20261125T152902-c912cdcc`. Tras excluir Baby/Children y aplicar los filtros de encuadre, quedan 48.376 fotos y 25 clases. El 04 completó seis entrenamientos (Dense y dropout,
 tres semillas) tras una época piloto cuyos pesos se descartaron. No evaluó test.
-05–12 conservan planes sin implementación. El código reutilizable vive en `src/`.
+El estado de cada notebook se registra en `docs/notebook-execution-status.json`. El código reutilizable vive en `src/`.
 El protocolo previo al entrenamiento está en `config/experimental_protocol_v1.json`: macro-F1 primaria, pérdida inicial sin pesos, comparación controlada RGB64 y ablaciones previstas. Se conservan todas las imágenes elegibles de los 26 tipos de las tres familias corporales de H&M tras controles comunes, sin cupos por clase. Top también se incluye. Las particiones se construyen sobre la cohorte completa; las métricas describen ese alcance, no todo el catálogo. Cualquier muestra computacional futura exigiría medir el coste y se aplicaría solo a train.
 
 ## Recordatorios de la guía

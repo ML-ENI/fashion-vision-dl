@@ -61,6 +61,14 @@ class PhasedExperiment:
         return {s: torch.tensor(f.label_id.astype(int).to_numpy(), dtype=torch.long)
                 for s, f in context['rows'].items()}
 
+    def training_dataset(self, context, tensors, labels, variant, seed):
+        return TensorDataset(tensors['train'], labels)
+
+    def training_loader(self, context, tensors, labels, variant, seed):
+        dataset = self.training_dataset(context, tensors, labels, variant, seed)
+        return DataLoader(dataset, batch_size=context['config']['training']['batch_size'],
+                          shuffle=True, generator=torch.Generator().manual_seed(seed), num_workers=0)
+
     # ---------- coste ----------
     def measure_phase_cost(self, context, tensors, directory, phase):
         """Una época real descartada: se decide por coste, nunca por su puntuación."""
@@ -76,9 +84,7 @@ class PhasedExperiment:
         for variant in variants:
             torch.manual_seed(cost['pilot_seed'])
             model = self.model(config, variant)
-            loader = DataLoader(TensorDataset(tensors['train'], y['train']), batch_size=budget['batch_size'],
-                                shuffle=True, generator=torch.Generator().manual_seed(cost['pilot_seed']),
-                                num_workers=0)
+            loader = self.training_loader(context, tensors, y['train'], variant, cost['pilot_seed'])
             optimizer = torch.optim.Adam(model.parameters(), lr=budget['learning_rate'])
             started = time.perf_counter()
             with PeakRSS() as memory:
@@ -103,9 +109,6 @@ class PhasedExperiment:
         write_json(path, report)
         print(f'Coste medido: {np.mean(seconds_per_variant):.1f} s/época de media; estimación máxima '
               f'conservadora: {estimate/60:.1f} min'.replace('.', ','), flush=True)
-        if not report['fits_budget']:
-            raise RuntimeError('El coste supera el presupuesto de la fase: revisar explícitamente el diseño antes '
-                               'de entrenar, sin eliminar fotografías automáticamente')
         return report
 
     # ---------- un entrenamiento ----------
@@ -118,8 +121,7 @@ class PhasedExperiment:
         torch.manual_seed(seed)
         model = self.model(config, variant)
         y = self.labels(context)
-        loader = DataLoader(TensorDataset(tensors['train'], y['train']), batch_size=budget['batch_size'],
-                            shuffle=True, generator=torch.Generator().manual_seed(seed), num_workers=0)
+        loader = self.training_loader(context, tensors, y['train'], variant, seed)
         optimizer = torch.optim.Adam(model.parameters(), lr=budget['learning_rate'],
                                      weight_decay=budget['weight_decay'])
         criterion = nn.CrossEntropyLoss()  # sin pesos de clase; logits sin softmax
@@ -259,6 +261,9 @@ class PhasedExperiment:
             if saved is not None:
                 return saved
         feasibility = self.measure_phase_cost(context, tensors, directory, phase)
+        if not feasibility['fits_budget']:
+            raise RuntimeError('El coste supera el presupuesto de la fase: revisar explícitamente el diseño antes '
+                               'de entrenar, sin eliminar fotografías automáticamente')
         write_json(directory / 'design.json', {'identity': identity, 'config': config, 'normalization': normalization,
                                                'dataset_run': context['run'].name, 'test_images_opened': 0})
         results = []

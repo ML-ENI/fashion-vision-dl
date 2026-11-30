@@ -1,0 +1,97 @@
+{
+  "identity": {
+    "phase": "baseline",
+    "manifest_sha256": "004ec4f4bd064deceee286d1699eea3c4a5131ef8fd4ef299bb2e2ca6014df84",
+    "sources": {
+      "config/vision_transformer_v1.json": "6513e7596f8847a578cce19769e6964703ed578640a39ac11eb1bfc826e4bf5c",
+      "config/experimental_protocol_v1.json": "d21b17cd9d27c398d188b087dc0039b2fd8df2221922da53ee4076a5a48a5e03",
+      "config/dense_baseline_v1.json": "bc909ed09536f3a9cf3c31367bd312e17efe69e57335ccb1a6570bf805e34cd2",
+      "src/models/vision_transformer.py": "605499124d8be5aa9e306c35e1a701cabc0e049b74023d880924b66da5a2ae0a",
+      "src/training/vision_transformer_experiment.py": "7d44a67d795a01d786ec41ba5d15f4c1ac8548c035a87b4c967252d13a7badd7",
+      "src/training/phased_experiment.py": "34df0f49b07eff391b35766f407dcff331ea1aea9ebfa5570e48231475184f7c",
+      "src/training/dense_experiment.py": "a8dd059fb11c373a4e1d9342ab7f1762e98a55355a6e108e8f81ca8fdcb5c102"
+    },
+    "versions": {
+      "torch": "2.15.0",
+      "numpy": "2.5.4",
+      "pandas": "2.3.3",
+      "Pillow": "12.3.0",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel"
+  },
+  "config": {
+    "version": "1.0.0",
+    "architecture": {
+      "image_size": 64,
+      "patch_size": 8,
+      "dimension": 32,
+      "heads": 4,
+      "feedforward": 64,
+      "classes": 25
+    },
+    "training": {
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "max_epochs": 30,
+      "patience": 5,
+      "batch_size": 32,
+      "optimizer": "Adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0,
+      "class_weights": false,
+      "augmentation": false,
+      "threads": 4,
+      "device": "cpu"
+    },
+    "phases": {
+      "baseline": {
+        "variants": [
+          {
+            "name": "mini_vit"
+          }
+        ],
+        "max_total_training_seconds": 10800
+      }
+    },
+    "cost_feasibility": {
+      "pilot_seed": 901,
+      "safety_factor": 1.25
+    },
+    "bootstrap": {
+      "unit": "group_id",
+      "draws": 300,
+      "seed": 42
+    },
+    "illustration": {
+      "seed": 42,
+      "validation_images": 3
+    },
+    "normalization": "RGB64 per-channel train moments, shared with 04",
+    "selection": "maximum validation macro-F1, first epoch wins ties; early stop on validation loss",
+    "test_policy": "reserve test images and predictions for the final evaluation"
+  },
+  "normalization": {
+    "mean": [
+      0.8252736487645056,
+      0.8099776406444388,
+      0.8068432059080346
+    ],
+    "std": [
+      0.26553521684979864,
+      0.2779671728494687,
+      0.2760147938782062
+    ],
+    "image_size": 64,
+    "partition": "train",
+    "pixels_per_channel": 137699328,
+    "method": "population pixel moments after RGB64 Lanczos resize"
+  },
+  "dataset_run": "20261125T152902-c912cdcc",
+  "test_images_opened": 0
+}
