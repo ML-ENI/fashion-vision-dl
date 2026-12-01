@@ -17,6 +17,7 @@ from data_contract import articles_path, load_articles, metadata, publish, sha25
 from process_data import inspect_image
 
 ROOT = Path(__file__).resolve().parents[2]
+# Subir esta versión si cambia cómo inspect_record valida o mide las fotos.
 AUDIT_VERSION = "1.0.0"
 
 
@@ -85,18 +86,44 @@ def read_audit(root=ROOT):
     return run, frame, json.loads((run / "summary.json").read_text(encoding="utf-8"))
 
 
+def same_code(path, recorded):
+    """Comparar código ignorando saltos de línea de Windows (CRLF) o Unix (LF)."""
+    content = Path(path).read_bytes()
+    unix = content.replace(b"\r\n", b"\n")
+    versions = {content, unix, unix.replace(b"\n", b"\r\n")}
+    return recorded in {hashlib.sha256(version).hexdigest() for version in versions}
+
+
+def check_audit_code(provenance, summary, articles_hash, sources):
+    """Decidir si una auditoría guardada sigue describiendo el mismo origen.
+
+    Lo que fija su contenido debe coincidir: los metadatos y ``AUDIT_VERSION``,
+    la versión de cómo ``inspect_record`` abre y mide cada foto (la misma que
+    usan los checkpoints). Cambiar esa medición exige subir ``AUDIT_VERSION``.
+    Otros cambios en el código (utilidades comunes que el 02 sigue ampliando,
+    saltos de línea de otro sistema) solo se avisan: la auditoría se reutiliza.
+    """
+    if provenance["inputs"]["articles"]["sha256"] != articles_hash:
+        raise ValueError("Han cambiado los metadatos: repetir auditoría con --refresh")
+    if summary.get("audit_version") != AUDIT_VERSION:
+        raise ValueError("Ha cambiado la versión de la auditoría: repetir con --refresh")
+    recorded = provenance["source_sha256"]
+    changed = [p.name for p in sources if not same_code(p, recorded.get(p.name))]
+    if changed:
+        print(f"Aviso: {', '.join(changed)} ha cambiado desde la auditoría, pero la medición "
+              f"de las fotos sigue en la versión {AUDIT_VERSION}; se reutiliza la auditoría", flush=True)
+
+
 def ensure_audit(images_dir=None, workers=4, refresh=False, root=ROOT):
     images_dir = Path(images_dir or root / "data/raw/images").resolve()
     source = articles_path(root, root / "data/raw", None)
     output = root / "data/audit"
     sources = [Path(__file__), Path(__file__).with_name("process_data.py"), Path(__file__).with_name("data_contract.py")]
-    code_hashes = {p.name: sha256(p) for p in sources}
     articles_hash = sha256(source)
     if (output / "CURRENT.json").exists() and not refresh:
         run, frame, summary = read_audit(root)
         provenance = json.loads((run / "provenance.json").read_text(encoding="utf-8"))
-        if provenance["inputs"]["articles"]["sha256"] != articles_hash or provenance["source_sha256"] != code_hashes:
-            raise ValueError("Han cambiado metadatos/código: repetir auditoría con --refresh")
+        check_audit_code(provenance, summary, articles_hash, sources)
         if not images_dir.exists():
             print("RAW desconectado: se reutiliza la auditoría verificada", flush=True)
             return run

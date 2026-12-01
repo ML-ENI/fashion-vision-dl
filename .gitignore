@@ -15,3 +15,6 @@ graphify-out/
 
 # Local neural weights are reproducible; metrics and figures are versioned.
 results/models/04_dense/
+
+# Local drafts of the LaTeX reports (Overleaf), not versioned.
+reports/
