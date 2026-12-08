@@ -1,0 +1,118 @@
+{
+  "identity": {
+    "phase": "augmentation",
+    "manifest_sha256": "063ad49bf980411be6258c1e08ed4393edea70d82b10e5611d3c7e4884b2af19",
+    "sources": {
+      "config/ablation_v1.json": "96aceeab08512e8fce84015b57a398f215ca3e041bd880a20112690047a0ea87",
+      "config/dense_baseline_v1.json": "bc909ed09536f3a9cf3c31367bd312e17efe69e57335ccb1a6570bf805e34cd2",
+      "config/experimental_protocol_v1.json": "3bfb0dd8ac1c760543742e0a7eadd6c4321f31d720420fcdb043173bb8acff53",
+      "src/data/local_dataset.py": "fcf82a5bf77527b6773e3f73d1efeb5245d675536e4bc4492b53ee37bcfb77a2",
+      "src/data/elvira_augmentation_09.py": "96be2838e696a557b619b4bbdade4046e6481bb47f09bc5e55b0d7d6c879af57",
+      "src/models/dense.py": "688afb2e8be29544a134adb924545eec33f3b3d62f7ecf06061cc952b6d63c95",
+      "src/training/dense_experiment.py": "a8dd059fb11c373a4e1d9342ab7f1762e98a55355a6e108e8f81ca8fdcb5c102",
+      "src/training/elvira_phased_0809.py": "0c9c8e8c69e90a4d33d30ac448f4f5b8edc275136c2131241afde49e86170f72",
+      "src/training/ablation_experiment.py": "ed356f8594b2d246be8928d6d612c46e853229064b0ba3d80f06e175975fa80c"
+    },
+    "versions": {
+      "torch": "2.7.1+cpu",
+      "numpy": "2.1.3",
+      "pandas": "2.2.3",
+      "Pillow": "11.0.0",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel"
+  },
+  "config": {
+    "architecture": {
+      "image_size": 64,
+      "channels": 3,
+      "hidden_dims": [
+        80,
+        32
+      ],
+      "activation": "ReLU",
+      "classes": 23
+    },
+    "training": {
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "max_epochs": 5,
+      "patience": 5,
+      "batch_size": 32,
+      "optimizer": "Adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "class_weights": false,
+      "augmentation": "per_variant",
+      "threads": 4,
+      "device": "cpu",
+      "deterministic": true
+    },
+    "bootstrap": {
+      "unit": "group_id",
+      "draws": 300,
+      "seed": 42
+    },
+    "cost_feasibility": {
+      "max_total_training_seconds": 5400,
+      "safety_factor": 1.25,
+      "decision": "Keep every eligible train product if the measured upper estimate fits 90 minutes for six local CPU fits. Otherwise stop for an explicit computational amendment; no automatic photo cap.",
+      "pilot_seed": 901
+    },
+    "phases": {
+      "augmentation": {
+        "variants": [
+          {
+            "name": "sin_aumentos",
+            "dropout": 0,
+            "augmentation_profile": null
+          },
+          {
+            "name": "suave",
+            "dropout": 0,
+            "augmentation_profile": "suave",
+            "augmentation_parameters": {
+              "horizontal_flip_probability": 0.5,
+              "brightness": 0.1,
+              "colour": 0.1
+            }
+          },
+          {
+            "name": "fuerte",
+            "dropout": 0,
+            "augmentation_profile": "fuerte",
+            "augmentation_parameters": {
+              "horizontal_flip_probability": 0.5,
+              "brightness": 0.5,
+              "colour": 0.5
+            }
+          }
+        ],
+        "max_total_training_seconds": 2700
+      }
+    }
+  },
+  "normalization": {
+    "mean": [
+      0.8253277294462379,
+      0.8100232810216523,
+      0.8068842628941927
+    ],
+    "std": [
+      0.26548410247755094,
+      0.2779281681851216,
+      0.27598308554985895
+    ],
+    "image_size": 64,
+    "partition": "train",
+    "pixels_per_channel": 137609216,
+    "method": "population pixel moments after RGB64 Lanczos resize"
+  },
+  "dataset_run": "20261127T174324-743e24ed",
+  "test_images_opened": 0
+}

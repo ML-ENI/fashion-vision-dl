@@ -68,6 +68,8 @@ def run_with_progress(action, log_path):
 
 
 def save(fig, root, name, note):
+    from src.visualization.notebook_english import translate
+    note = translate(note)
     folder = Path(root) / 'results/figures/04_dense'
     folder.mkdir(parents=True, exist_ok=True)
     if fig._suptitle is not None:

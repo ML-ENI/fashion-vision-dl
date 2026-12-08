@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "max_epochs": 5,
+  "phase": "augmentation",
+  "max_total_training_seconds": 2700,
+  "variants": [
+    {
+      "name": "sin_aumentos",
+      "dropout": 0,
+      "augmentation_profile": null
+    },
+    {
+      "name": "suave",
+      "dropout": 0,
+      "augmentation_profile": "suave",
+      "augmentation_parameters": {
+        "horizontal_flip_probability": 0.5,
+        "brightness": 0.1,
+        "colour": 0.1
+      }
+    },
+    {
+      "name": "fuerte",
+      "dropout": 0,
+      "augmentation_profile": "fuerte",
+      "augmentation_parameters": {
+        "horizontal_flip_probability": 0.5,
+        "brightness": 0.5,
+        "colour": 0.5
+      }
+    }
+  ]
+}

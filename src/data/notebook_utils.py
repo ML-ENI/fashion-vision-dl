@@ -37,6 +37,8 @@ def numeric_axis(ax, axis="x", digits=0):
 
 
 def save_figure(fig, root, name, source):
+    from src.visualization.notebook_english import translate
+    source = translate(source)
     directory = Path(root) / "results/figures/data"
     directory.mkdir(parents=True, exist_ok=True)
     # Los títulos largos se ajustan al ancho con la tipografía grande de ML.

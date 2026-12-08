@@ -1,0 +1,35 @@
+{
+  "variant": "suave",
+  "seed": 123,
+  "dropout": 0,
+  "augmentation_profile": "suave",
+  "augmentation_parameters": {
+    "horizontal_flip_probability": 0.5,
+    "brightness": 0.1,
+    "colour": 0.1
+  },
+  "parameters": 986537,
+  "approx_flops_per_image": 1972800,
+  "epochs_run": 5,
+  "selected_epoch": 5,
+  "stopped_early": false,
+  "train_seconds": 109.34330880001653,
+  "inference_ms_per_image": 0.022471164345756144,
+  "peak_process_rss_bytes": 2569248768,
+  "checkpoint": "results/models/09_ablation/augmentation_9f91b4991773/suave_seed123.pt",
+  "checkpoint_sha256": "521719f441512e0b03a6c7ce648bb3aee8dc5679ed951a83681ce5e086c9005a",
+  "train_loss": 1.1649231024064757,
+  "train_accuracy": 0.6254982449878042,
+  "train_macro_f1": 0.35950728080950034,
+  "validation_loss": 1.2341133096419568,
+  "validation_accuracy": 0.615568862275449,
+  "validation_macro_f1": 0.34644067757035785,
+  "validation_group_bootstrap_ci95_accuracy": [
+    0.5939480005948748,
+    0.6352073866381812
+  ],
+  "validation_group_bootstrap_ci95_macro_f1": [
+    0.3231657064867242,
+    0.360598949024209
+  ]
+}

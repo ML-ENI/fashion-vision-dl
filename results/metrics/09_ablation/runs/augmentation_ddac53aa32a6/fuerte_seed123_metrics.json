@@ -1,0 +1,35 @@
+{
+  "variant": "fuerte",
+  "seed": 123,
+  "dropout": 0,
+  "augmentation_profile": "fuerte",
+  "augmentation_parameters": {
+    "horizontal_flip_probability": 0.5,
+    "brightness": 0.5,
+    "colour": 0.5
+  },
+  "parameters": 986471,
+  "approx_flops_per_image": 1972672,
+  "epochs_run": 5,
+  "selected_epoch": 5,
+  "stopped_early": false,
+  "train_seconds": 184.87841480000134,
+  "inference_ms_per_image": 0.05336650679424876,
+  "peak_process_rss_bytes": 2995585024,
+  "checkpoint": "results/models/09_ablation/augmentation_ddac53aa32a6/fuerte_seed123.pt",
+  "checkpoint_sha256": "c200a47f08613b1708b7178bc84d5681846c2a15e6925fb45ea1cd37b426024d",
+  "train_loss": 1.2131169965216368,
+  "train_accuracy": 0.6208477199666627,
+  "train_macro_f1": 0.38562656160522424,
+  "validation_loss": 1.261828909484412,
+  "validation_accuracy": 0.6139088729016786,
+  "validation_macro_f1": 0.3717995831867879,
+  "validation_group_bootstrap_ci95_accuracy": [
+    0.5937366409896281,
+    0.6340353694789184
+  ],
+  "validation_group_bootstrap_ci95_macro_f1": [
+    0.35168321363658245,
+    0.3887812137075019
+  ]
+}

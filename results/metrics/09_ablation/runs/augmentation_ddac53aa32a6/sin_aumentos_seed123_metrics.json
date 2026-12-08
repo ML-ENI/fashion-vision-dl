@@ -1,0 +1,30 @@
+{
+  "variant": "sin_aumentos",
+  "seed": 123,
+  "dropout": 0,
+  "augmentation_profile": null,
+  "parameters": 986471,
+  "approx_flops_per_image": 1972672,
+  "epochs_run": 5,
+  "selected_epoch": 4,
+  "stopped_early": false,
+  "train_seconds": 85.29860850000114,
+  "inference_ms_per_image": 0.03869082067645265,
+  "peak_process_rss_bytes": 3013435392,
+  "checkpoint": "results/models/09_ablation/augmentation_ddac53aa32a6/sin_aumentos_seed123.pt",
+  "checkpoint_sha256": "e80c5c0d38c0c29defd34281bec37f648f9550a23fd4a623f5236149f504f8d9",
+  "train_loss": 1.111817287978622,
+  "train_accuracy": 0.6434992260983451,
+  "train_macro_f1": 0.4145612418846917,
+  "validation_loss": 1.2281559354745004,
+  "validation_accuracy": 0.6177724487077005,
+  "validation_macro_f1": 0.384953185251254,
+  "validation_group_bootstrap_ci95_accuracy": [
+    0.5975053085305224,
+    0.637552020265235
+  ],
+  "validation_group_bootstrap_ci95_macro_f1": [
+    0.36483656601789577,
+    0.397897180775156
+  ]
+}

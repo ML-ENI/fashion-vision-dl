@@ -1,0 +1,28 @@
+{
+  "variant": "mini_vit",
+  "seed": 42,
+  "parameters": 17721,
+  "approx_flops_per_image": 2393792,
+  "epochs_run": 30,
+  "selected_epoch": 27,
+  "stopped_early": false,
+  "train_seconds": 461.63850899995305,
+  "inference_ms_per_image": 0.09434739853046631,
+  "peak_process_rss_bytes": 2866216960,
+  "checkpoint": "results/models/08_vision_transformer/baseline_97860d7b0ddc/mini_vit_seed42.pt",
+  "checkpoint_sha256": "1f199ecb83df8af32948bcf38a20d84834d371e477612125ea791006acaf9239",
+  "train_loss": 0.8930054148265172,
+  "train_accuracy": 0.7084002617645309,
+  "train_macro_f1": 0.5140927693948801,
+  "validation_loss": 1.052402357823517,
+  "validation_accuracy": 0.6715901530272788,
+  "validation_macro_f1": 0.44327690187543217,
+  "validation_group_bootstrap_ci95_accuracy": [
+    0.6535344046932074,
+    0.6885622057813842
+  ],
+  "validation_group_bootstrap_ci95_macro_f1": [
+    0.4089761293766875,
+    0.46718049184059746
+  ]
+}

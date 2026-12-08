@@ -1,0 +1,232 @@
+{
+  "status": "completed",
+  "identity": {
+    "manifest_sha256": "063ad49bf980411be6258c1e08ed4393edea70d82b10e5611d3c7e4884b2af19",
+    "version": "07-frozen-linear-v1",
+    "model": {
+      "architecture": "resnet50",
+      "pretraining": "DINO self-supervised on ImageNet-1k, without class labels",
+      "url": "https://dl.fbaipublicfiles.com/dino/dino_resnet50_pretrain/dino_resnet50_pretrain.pth",
+      "dimension": 2048
+    },
+    "preprocessing": {
+      "recipe": "prepared-rgb-full-image-lanczos-imagenet-v1",
+      "image_size": 64,
+      "crop": false,
+      "augmentation": false,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "training": {
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "max_epochs": 30,
+      "patience": 5,
+      "batch_size": 32,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "optimizer": "Adam",
+      "class_weights": false,
+      "threads": 4,
+      "device": "cpu"
+    },
+    "selection": "best validation macro-F1; first epoch wins ties",
+    "early_stopping": "5 epochs without a strict improvement in validation loss"
+  },
+  "labels": [
+    "Blazer",
+    "Blouse",
+    "Bodysuit",
+    "Cardigan",
+    "Coat",
+    "Dress",
+    "Dungarees",
+    "Garment Set",
+    "Hoodie",
+    "Jacket",
+    "Jumpsuit/Playsuit",
+    "Leggings/Tights",
+    "Outdoor Waistcoat",
+    "Outdoor trousers",
+    "Polo shirt",
+    "Shirt",
+    "Shorts",
+    "Skirt",
+    "Sweater",
+    "T-shirt",
+    "Top",
+    "Trousers",
+    "Vest top"
+  ],
+  "feature_recipe": {
+    "weights_sha256": "156f8c4166a23dc2951ae811e39d76a06269c565932edf647c0187e65cd7aa7c",
+    "dimension": 2048,
+    "preprocessing": {
+      "recipe": "prepared-rgb-full-image-lanczos-imagenet-v1",
+      "image_size": 64,
+      "crop": false,
+      "augmentation": false,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "implementation": "torchvision-resnet50-eval-v1"
+  },
+  "fits": [
+    {
+      "seed": 42,
+      "best_epoch": 17,
+      "epochs_run": 17,
+      "training_seconds": 43.64596930000698,
+      "trainable_parameters": 47127,
+      "peak_rss_bytes": 951312384,
+      "predictions": "linear_seed42_predictions.csv.gz",
+      "history": "linear_seed42_history.csv",
+      "feature_recipe": {
+        "weights_sha256": "156f8c4166a23dc2951ae811e39d76a06269c565932edf647c0187e65cd7aa7c",
+        "dimension": 2048,
+        "preprocessing": {
+          "recipe": "prepared-rgb-full-image-lanczos-imagenet-v1",
+          "image_size": 64,
+          "crop": false,
+          "augmentation": false,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        },
+        "implementation": "torchvision-resnet50-eval-v1"
+      },
+      "head_validation_ms_per_image": 0.00918679722935798,
+      "artifacts_sha256": {
+        "linear_seed42_predictions.csv.gz": "b7ff51c7b06bc1676f49ab99e7221a3efc5accd61d3f48f37b55c814975809cd",
+        "linear_seed42_history.csv": "f58e435c436c964c1cf84441c14e70ab57e1074b94a52536a0b65a1883d1e267",
+        "linear_seed42_head.npz": "4dce09a07b69fd942324eff37c612f755c8a4c9a4e1459b3a9a8e83fdfdd6673"
+      }
+    },
+    {
+      "seed": 123,
+      "best_epoch": 19,
+      "epochs_run": 23,
+      "training_seconds": 63.082697100006044,
+      "trainable_parameters": 47127,
+      "peak_rss_bytes": 941416448,
+      "predictions": "linear_seed123_predictions.csv.gz",
+      "history": "linear_seed123_history.csv",
+      "feature_recipe": {
+        "weights_sha256": "156f8c4166a23dc2951ae811e39d76a06269c565932edf647c0187e65cd7aa7c",
+        "dimension": 2048,
+        "preprocessing": {
+          "recipe": "prepared-rgb-full-image-lanczos-imagenet-v1",
+          "image_size": 64,
+          "crop": false,
+          "augmentation": false,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        },
+        "implementation": "torchvision-resnet50-eval-v1"
+      },
+      "head_validation_ms_per_image": 0.007963216094728961,
+      "artifacts_sha256": {
+        "linear_seed123_predictions.csv.gz": "e0c6470362291f33665d3487b77791c12183a70cd856c540b0a5dbf03b8374a9",
+        "linear_seed123_history.csv": "721de334d6348e963d0146690c1198a1c425ba80c230af238971324993ed95b4",
+        "linear_seed123_head.npz": "637a8d01bb0d510a00cb779cf207e0a86694c3f469ca59012b6820d471cc31c5"
+      }
+    },
+    {
+      "seed": 2026,
+      "best_epoch": 14,
+      "epochs_run": 19,
+      "training_seconds": 44.87105899999733,
+      "trainable_parameters": 47127,
+      "peak_rss_bytes": 942194688,
+      "predictions": "linear_seed2026_predictions.csv.gz",
+      "history": "linear_seed2026_history.csv",
+      "feature_recipe": {
+        "weights_sha256": "156f8c4166a23dc2951ae811e39d76a06269c565932edf647c0187e65cd7aa7c",
+        "dimension": 2048,
+        "preprocessing": {
+          "recipe": "prepared-rgb-full-image-lanczos-imagenet-v1",
+          "image_size": 64,
+          "crop": false,
+          "augmentation": false,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        },
+        "implementation": "torchvision-resnet50-eval-v1"
+      },
+      "head_validation_ms_per_image": 0.0064681188349867405,
+      "artifacts_sha256": {
+        "linear_seed2026_predictions.csv.gz": "36ba4560eb6fee58594172961094ae532d33a1d36d63ae4b306bfbda292b7d33",
+        "linear_seed2026_history.csv": "9a4f352d09ab31bf56f36e1fbb836038d6ae646add980e9ab31d6d42a041e456",
+        "linear_seed2026_head.npz": "42e0a60a06db071b4d7ee7ed4a8793c82d5a82e554d59b0367f03f625df46c0d"
+      }
+    }
+  ],
+  "artifacts_sha256": {
+    "linear_seed42_predictions.csv.gz": "b7ff51c7b06bc1676f49ab99e7221a3efc5accd61d3f48f37b55c814975809cd",
+    "linear_seed42_history.csv": "f58e435c436c964c1cf84441c14e70ab57e1074b94a52536a0b65a1883d1e267",
+    "linear_seed42_head.npz": "4dce09a07b69fd942324eff37c612f755c8a4c9a4e1459b3a9a8e83fdfdd6673",
+    "linear_seed123_predictions.csv.gz": "e0c6470362291f33665d3487b77791c12183a70cd856c540b0a5dbf03b8374a9",
+    "linear_seed123_history.csv": "721de334d6348e963d0146690c1198a1c425ba80c230af238971324993ed95b4",
+    "linear_seed123_head.npz": "637a8d01bb0d510a00cb779cf207e0a86694c3f469ca59012b6820d471cc31c5",
+    "linear_seed2026_predictions.csv.gz": "36ba4560eb6fee58594172961094ae532d33a1d36d63ae4b306bfbda292b7d33",
+    "linear_seed2026_history.csv": "9a4f352d09ab31bf56f36e1fbb836038d6ae646add980e9ab31d6d42a041e456",
+    "linear_seed2026_head.npz": "42e0a60a06db071b4d7ee7ed4a8793c82d5a82e554d59b0367f03f625df46c0d",
+    "linear_seed42.json": "70f9283bdafa488e3ca31c3d9eb72f862238b3e19413294d8bd8198d67087ad1",
+    "linear_seed123.json": "af8f788cbb8ba087d6e320208abd42e637ce3fcfb5a4713b06c4cc5eaa097eb1",
+    "linear_seed2026.json": "c337d6c1d85942b87650755eb1e38e70d76adb026d67eeb5edbff110aac8c455"
+  },
+  "environment": {
+    "python": "3.12.2",
+    "torch": "2.7.1+cpu",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.9.1"
+  },
+  "source_sha256": {
+    "src/training/transfer_experiment.py": "a0dfd65685bf92bec448fec50f13595ca930cab1e22d0de98db5f5ea2f42561e",
+    "src/training/transfer_cache.py": "e3badd301ed7a6cd963e667c8629556bd8e9c7023ddd6c9ad887a01dca36238e"
+  },
+  "cost_note": "training_seconds y latencia de la cabeza excluyen extracción DINO. Informar ambos costes por separado."
+}

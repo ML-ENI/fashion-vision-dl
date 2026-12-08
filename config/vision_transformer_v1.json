@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "architecture": {
+    "image_size": 64,
+    "patch_size": 8,
+    "dimension": 32,
+    "heads": 4,
+    "feedforward": 64,
+    "classes": "set from the current preparation labels"
+  },
+  "training": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "max_epochs": 30,
+    "patience": 5,
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0,
+    "class_weights": false,
+    "augmentation": false,
+    "threads": 4,
+    "device": "cpu"
+  },
+  "phases": {
+    "baseline": {
+      "variants": [
+        {
+          "name": "mini_vit"
+        }
+      ],
+      "max_total_training_seconds": 10800
+    }
+  },
+  "cost_feasibility": {
+    "pilot_seed": 901,
+    "safety_factor": 1.25
+  },
+  "bootstrap": {
+    "unit": "group_id",
+    "draws": 300,
+    "seed": 42
+  },
+  "illustration": {
+    "seed": 42,
+    "validation_images": 3
+  },
+  "normalization": "RGB64 per-channel train moments, shared with 04",
+  "selection": "maximum validation macro-F1, first epoch wins ties; early stop on validation loss",
+  "test_policy": "reserve test images and predictions for the final evaluation"
+}
