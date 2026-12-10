@@ -1,169 +1,128 @@
 # Fashion Vision DL
 
-> **02 ejecutado y validado.** La publicación `20261125T152902-c912cdcc` conserva 48.376 fotos y 25 clases (train 33.618, validation 7.515, test 7.243), sin Baby/Children. El filtro exploratorio de bordes añadió 999 exclusiones; las revisiones humanas tienen prioridad. 03 y 04 están ejecutados y validados con esta selección.
+Deep learning study that classifies H&M garment photos by product type
+(`product_type_name`). It supports the PDRL and MLLB course reports. The goal
+is to explain the fundamentals and compare simple, controlled experiments run
+locally, not to maximise a leaderboard score.
 
-Clasificación visual de prendas H&M para los informes de PRDL y MLLB. La prioridad
-es explicar los fundamentos y comparar experimentos sencillos en local.
+## The problem
 
-## Una sola propuesta de datos
+- **Scope:** every product type in the H&M families `Garment Upper body`,
+  `Garment Lower body` and `Garment Full body` (26 labels in the catalogue,
+  including Top). The families delimit the problem; the model predicts the
+  concrete type. Underwear, swimwear, nightwear, shoes and accessories are out
+  of scope.
+- **Same checks for every photo:** linked and decodable image, minimum side of
+  64 px, no contradictory labels within a product group, one representative per
+  exact copy, and a visual filter that removes unanimous detail/zoom shots.
+- **No quotas:** every photo that passes is kept, so classes keep their natural
+  sizes. There is no target total.
+- **Product-level splits:** related products stay together, and roughly
+  70/15/15 per class goes to train/validation/test. Products already used during
+  development keep their split (`config/split_exposure.csv`), so they never
+  reappear as "new" test data.
+- **Protocol** (`config/experimental_protocol_v1.json`): macro-F1 as the main
+  metric, plus accuracy and per-class results. Three seeds per configuration.
+  Normalisation statistics are computed on train only. Test stays reserved for
+  the final evaluation.
 
-1. **Definir qué prendas queremos clasificar.** Incluimos todos los tipos de las
-   familias `Garment Upper body`, `Garment Lower body` y `Garment Full body` de H&M:
-   **26 etiquetas**, incluidas Top, polos, abrigos, blazers, conjuntos y disfraces.
-   Predecimos el tipo concreto, no solo una de las tres familias. Interior, baño,
-   pijamas, calzado y accesorios quedan fuera por alcance, no por mala calidad.
-2. **Aplicar controles iguales:** imagen enlazada y decodificable, lado mínimo de
-   64 píxeles, grupos sin etiquetas contradictorias y un representante por copia
-   exacta. Los controles de duplicados se repiten después de preparar las imágenes.
-3. **Conservar todas las fotos elegibles.** No hay cupos por clase ni un total
-   prefijado. Si hay más pantalones que cárdigans, esa diferencia permanece.
-4. **Separar grupos de producto completos.** Los grupos nuevos completan
-   aproximadamente 70/15/15 por clase. Se publican las proporciones reales por fotos.
-5. **Medir el coste antes de reducir train.** Una muestra adicional solo tendría
-   sentido si el coste lo exige y con una justificación registrada. Validation y
-   test no se recortan para equilibrarlos.
+**Active dataset:** publication `20261125T152902-c912cdcc`, with 48.376 photos
+and 25 classes (train 33.618, validation 7.515, test 7.243). Costumes has no
+validation photos and Tailored Waistcoat has no test photos; their zero support
+is reported rather than fixed by moving photos.
 
-`config/local_images_v1.json` contiene las familias y todas sus etiquetas. El preparador
-comprueba que la lista coincida con todos los tipos de esas familias, sin descartar
-etiquetas a mano. Este archivo contiene las decisiones vigentes; su nombre identifica
-el archivo de configuración, no dos propuestas de dataset. `data/processed/CURRENT.json`
-se crea al terminar y verificar la preparación. Las publicaciones internas anteriores
-son trazabilidad y no se presentan como experimentos paralelos.
+## Notebooks
 
-## Ejecutar sin repetir CLIP ni entrenamientos
+| # | Notebook | What it does | Status |
+|---|---|---|---|
+| 01 | `01_data_understanding` | Defines the garment scope, audits every image (decoding, EXIF, size, colour mode, copies) and explains the quality checks. | Executed |
+| 02 | `02_data_preparation` | Prepares all eligible photos as RGB224 copies, builds the product-level splits, applies the CLIP + edge-contact visual filter to all splits and publishes the dataset with manifests and hashes. | Executed |
+| 03 | `03_eda_images` | Explores train (class sizes, galleries, image statistics) and sets classical baselines on validation. Introduces F1 and macro-F1. | Executed |
+| 04 | `04_dense_mlp` | First neural network: a Dense MLP on RGB64 input, with and without dropout, three seeds each. Explains epochs, batches, checkpoints and how to read the results. | Executed |
+| 05 | `05_cnn` | CNN vs Dense (H1) on the same photos and a similar parameter count, then a second phase that adds BatchNorm. Shows what a convolution does. | Executed |
+| 06 | `06_rnn_lstm` | Reads each photo as a sequence of columns: simple RNN, LSTM and GRU, LSTM with attention, and reading by rows instead of columns (H6). | Executed |
+| 07 | `07_transfer_learning` | Transfer learning with a frozen DINO ResNet50 encoder and a linear classifier on top. Fine-tuning is explained but not run. | Executed |
+| 08 | `08_vision_transformer` | Self-attention computed by hand, then a small Vision Transformer: patches, positions, encoder and analysis of its validation predictions. | Executed |
+| 09 | `09_ablation_studies` | One-change comparisons: dropout in the Dense network and mild vs strong data augmentation, with product-group bootstrap intervals. | Executed |
+| 10 | `10_final_evaluation` | Final comparison of the executed architectures and single evaluation on the reserved test set. | Plan only |
+| 11 | `11_clip_zero_shot` | CLIP zero-shot classification and a linear probe on frozen embeddings. | Plan only |
+| 12 | `12_generative_models` | Basic autoregressive generation: a small next-character GRU trained on product descriptions. | Plan only |
 
-El modo normal de 02 carga las puntuaciones completas guardadas. CLIP está
-apagado por defecto: si faltan resultados compatibles, muestra un aviso antes
-de iniciar cualquier análisis. La carga y los cálculos están en celdas distintas.
+`notebooks/auxiliares/revision_visual_interactiva.ipynb` is a helper for the
+manual review of doubtful photos. Manual decisions are stored in
+`config/training_visual_review.csv` and override the automatic filter.
 
-Los resultados de las 74.525 fotos están protegidos en
-`results/data_preparation/20261124T185853-e7045c19` (aprox. 33,5 MB, sin fotos ni
-pesos). Esa carpeta permite compartir las puntuaciones con el proyecto.
+## Running the notebooks
 
-El 04 carga resultados compatibles antes de preparar arrays; no entrena
-por sorpresa. Las métricas y figuras usan predicciones guardadas. Las fotos
-preparadas siguen siendo necesarias para galerías y cargas de imágenes.
+Run All **loads saved results by default**. CLIP and training never start just
+because a cache is missing. Each expensive step has its own flag, set to
+`False`:
 
-[Instrucciones y comprobaciones](docs/reusing-results.md). Ocho pruebas pequeñas
-con datos ficticios pasan; no se ha repetido CLIP ni entrenado redes reales.
-
-## Estado de la selección actual
-
-**02 terminado: 14/14 celdas ejecutadas, sin errores.** Las puntuaciones CLIP,
-las medidas de bordes y los cálculos finales están guardados. La copia compartida
-vigente está en `results/data_preparation/20261125T152902-c912cdcc`; conserva
-los archivos exactos y sus hashes. No contiene JPEG ni pesos de modelos.
-
-El modo normal instala la selección compartida y reutiliza las estadísticas,
-sin repetir CLIP ni medir bordes. Las fotos locales siguen siendo necesarias
-para galerías y entrenamiento. Costumes no tiene validation y Tailored Waistcoat
-no tiene test; sus soportes cero se declaran, sin mover fotografías.
-
-03 está ejecutado y validado: 7/7 celdas. 04 también: 18/18 celdas y seis
-ajustes completos, experimento `143ad91452347fef`, sin errores ni predicciones
-de test. ENTRENAR_SI_FALTA vuelve a False para cargarlo. Los pesos permanecen en local.
-
-## Ejecución anterior (antes del cambio de selección)
-
-01–04 tienen ejecuciones completas guardadas y sin errores. El 02 conserva
-74.126 fotos: train 51.506, validation 11.532 y test 11.088. El filtro visual
-se aplica a las tres particiones; en esa ejecución se mantenían las líneas infantiles y no había cupos.
-El 03 y el experimento Dense `67338715b6e6941e` usan esa misma publicación
-`20261124T185853-e7045c19`. Las seis ejecuciones Dense terminaron sin evaluar test.
-
-05–12 contienen planes, sin código ni experimentos terminados. Su revisión
-comprueba coherencia y cobertura docente; no equivale a ejecución. La revisión
-del 25/11 prepara un commit local en `dev/iratxe`; no realiza push.
-
-Los pesos y las fotografías siguen en local. El 04 necesita sus checkpoints
-locales para las visualizaciones de pesos y activaciones; las predicciones y
-métricas compartidas permiten revisar resultados sin volver a entrenar.
-
-## Qué hace cada notebook
-
-| Notebook | Trabajo |
+| Notebook | Flags |
 |---|---|
-| 01 | Alcance de prendas, auditoría, calidad y explicación de las copias |
-| 02 | Preparación completa, particiones, integridad y loaders |
-| 03 | EDA de train, frecuencias observadas y baselines clásicos en validation |
-| 04 | Dense RGB64, medición de coste, tres semillas y ablación de dropout |
-| 05–08 | CNN, LSTM/GRU con atención, transferencia y self-attention/Transformer |
-| 09–10 | Ablaciones y evaluación final con test reservado |
-| 11–12 | Zero-shot y generador autorregresivo básico |
+| 02 | `CREAR_ANALISIS_CLIP` |
+| 04 | `ENTRENAR_SI_FALTA` |
+| 05 | `ENTRENAR_CNN`, `ENTRENAR_BATCHNORM` |
+| 06 | `ENTRENAR_CELDAS`, `ENTRENAR_ATENCION`, `ENTRENAR_FILAS` |
+| 07 | `DESCARGAR_PESOS`, `EXTRAER_FOTOS`, `MEDIR_COSTE`, `ENTRENAR_CLASIFICADOR` |
+| 08 | `ENTRENAR_VIT` |
+| 09 | `ENTRENAR_AUMENTOS`, `ENTRENAR_SI_FALTA` |
 
-## Evitar que un producto ya visto se convierta en test
+Setup (Python virtual environment in `.venv`):
 
-`config/split_exposure.csv` registra productos usados anteriormente en desarrollo
-mediante sus artículos. No es un filtro de calidad ni un cupo. Permite conservar
-su partición al incorporar todas las fotos elegibles.
-
-Las conexiones de producto y píxeles se resuelven antes de dividir. Si una conexión
-nueva une exposiciones diferentes, prevalece train sobre validation y validation
-sobre test. Los productos ya usados no reaparecen como una prueba supuestamente
-nueva. La inspección visual utiliza el lado de train, sin excluir fotos válidas
-solo para completar una galería.
-
-## Preparación y entrenamiento son decisiones distintas
-
-Guardamos copias RGB224 con proporción conservada, relleno blanco y JPEG calidad
-90. Esto reduce el espacio de **las mismas fotografías**. No significa que debamos
-elegir menos fotos ni que todos los modelos tengan que recibir RGB224.
-
-La adaptación prevista de Dense recibirá RGB64: Flatten → Dense(80) → ReLU → Dense(32) → ReLU → 26 logits,
-con 986.570 parámetros. Usa entropía cruzada sin pesos, sin aumentos y Adam.
-Las frecuencias desiguales hacen necesario leer macro-F1, accuracy y resultados
-por clase juntos. Los pesos de clase se reservan para una ablación explícita.
-Los loaders no activan aumentos por defecto. Al cambiar la resolución se pasan
-estadísticos calculados con train a ese tamaño, evitando mezclar RGB64 y RGB224.
-
-Los arrays numéricos de 04 están respaldados por disco para limitar las copias en
-RAM. Antes de los seis ajustes se mide una época piloto completa y se descartan
-sus pesos. El presupuesto operativo previsto es de 90 minutos para los seis
-ajustes; la estimación incluye treinta épocas máximas y un margen del 25 %.
-Si la estimación supera ese presupuesto, el código se detiene para revisar el diseño: no elimina fotos
-automáticamente ni decide por la puntuación del piloto.
-
-La época piloto y los seis ajustes están pendientes. La CNN de 05 deberá mantener
-los mismos productos, particiones y presupuesto para el contraste controlado.
-
-## Cómo ejecutarlo cuando decidas hacerlo
-
-Desde la raíz del repositorio, con el kernel **Python (Fashion Vision DL local)**:
-
-```powershell
-.\.venv\Scripts\python.exe scripts/execute_data_notebooks.py 01_data_understanding.ipynb
-.\.venv\Scripts\python.exe scripts/execute_data_notebooks.py 02_data_preparation.ipynb
-.\.venv\Scripts\python.exe scripts/execute_data_notebooks.py 03_eda_images.ipynb
-.\.venv\Scripts\python.exe scripts/execute_data_notebooks.py 04_dense_mlp.ipynb
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dl.txt
 ```
 
-También puedes abrir los notebooks y ejecutar sus celdas en ese orden. El 02
-transforma todas las imágenes elegibles y puede tardar; el 04 entrena realmente.
-El ejecutor solo guarda un notebook como completado si termina sin errores.
-Si el notebook estaba abierto antes del cambio a 26 etiquetas, reinicia su kernel
-para recargar el código y la configuración antes de volver a ejecutar.
+Extra requirements: `requirements-visual-filter.txt` (CLIP filter in 02),
+`requirements-transfer.txt` (torchvision for 07) and `requirements-parquet.txt`.
 
-El entorno `.venv` local ya existe. Las dependencias están en `requirements.txt`
-y `requirements-dl.txt`. El entrenamiento aislado se inicia con
-`.venv/Scripts/python scripts/run_dense_baseline.py`, después de preparar los datos.
+Open the notebooks in order with the project kernel, or run one from the
+command line. The runner only saves a notebook if it finishes without errors:
 
-## Archivos y estilo
+```bash
+python scripts/execute_data_notebooks.py 04_dense_mlp.ipynb
+```
 
-- `data/raw/`: originales y ZIP preservados, excluidos de Git. Sigue pendiente
-  elegir y verificar un destino externo; no se ha liberado ese espacio.
-- `data/processed/`: fotos filtradas, manifiestos y publicación vigente cuando termine.
-- `results/metrics/`: evidencia numérica de las ejecuciones; no contiene resultados
-  vigentes de los notebooks reconstruidos hasta que se vuelvan a ejecutar.
-- `results/models/04_dense/` y `tmp/`: checkpoints, cachés y respaldos locales.
-- `src/visualization/`: estilo de gráficos de fashion-demand-ml (mismas reglas visuales;
-  textos de `style.py` y de la rúbrica adaptados a DL), tablas con números en español y colores de particiones de ML.
-  Cada figura se guarda en dos estilos en la misma ejecución, sin repetir cálculos:
-  `results/figures/ml/` (el que muestra el notebook) y `results/figures/etsit/`
-  (`style_etsit.py`: Latin Modern, azul ETSIT y naranja). Ver `themes.py`.
-  Las carpetas antiguas `results/figures/data/` y `results/figures/04_dense/`
-  son de ejecuciones anteriores y se retirarán al validar las nuevas.
+The prepared photos and model weights stay local (not in Git). Saved metrics
+and predictions let you read the results without retraining, but galleries and
+weight/activation plots need the local photos and checkpoints. See
+[docs/reusing-results.md](docs/reusing-results.md).
 
-El resumen inicial del informe DL tendrá **máximo tres páginas**: alcance,
-metodología, hallazgos y conclusiones. El borrador se planifica para el 1 de
-diciembre de 2026, con año inferido del contexto del curso. Consulta
-`ENUNCIADO_TRABAJO_DL_MODA.md` para la cobertura docente.
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `config/` | Scope, protocol and one configuration per experiment (`dense_baseline_v1.json`, `cnn_baseline_v1.json`, `sequence_v1.json`, `transfer_v1.json`, `vision_transformer_v1.json`, `ablation_v1.json`), plus split exposure and manual review CSVs |
+| `src/data/` | Image audit, local preparation, visual filter, dataset loaders and the data contract |
+| `src/models/` | Dense, CNN, sequence (RNN/LSTM/GRU) and Vision Transformer models |
+| `src/training/` | Training loops, experiment runners and loading of saved results |
+| `src/visualization/` | Shared chart style and tables (see below) |
+| `scripts/` | Notebook runner, figure rendering and a standalone Dense run |
+| `tests/` | Small tests with synthetic data |
+| `tools/` | Photo review helper |
+| `docs/` | Data audit, verification records, visualisation rubric, course requirements |
+| `data/` | RAW and processed images (not in Git); `data/processed/CURRENT.json` points to the active publication |
+| `results/data_preparation/` | Shareable copy of the 02 outputs (CLIP scores, manifests, hashes; no photos) |
+| `results/metrics/`, `results/models/` | Saved metrics, predictions and experiment manifests |
+| `results/figures/` | Every figure in two styles (below) |
+
+## Figures
+
+Charts follow the fashion-demand-ml style (`src/visualization/style.py`,
+`docs/visualization-rubric.md`): Arial, the ML palette and split colours. Chart
+texts are in English, with Spanish number format (1.000 and 0,5).
+
+Each figure is drawn twice from the same data in a single run
+(`src/visualization/themes.py`):
+
+- `results/figures/ml/`: ML style, the one shown in the notebooks.
+- `results/figures/etsit/`: ETSIT style (`style_etsit.py`: Latin Modern, ETSIT
+  blue and orange) for the reports.
+
+## Course context
+
+See `ENUNCIADO_TRABAJO_DL_MODA.md` and `docs/requisitos-profesor.md` for the
+assignment and its required coverage.
